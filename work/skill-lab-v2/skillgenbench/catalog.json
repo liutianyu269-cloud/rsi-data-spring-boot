@@ -90,33 +90,6 @@
       "skillId": "scikitimage-masks",
       "skillArgument": "ScikitImage_gen06",
       "outputType": "PNG 图像"
-    },
-    {
-      "id": "Pillow_gen04",
-      "title": "保持宽高比下采样至 512 像素宽",
-      "inputRoot": "work/skill-lab-v2/skillgenbench/inputs/Pillow_gen04",
-      "expectedOutput": "downscaled.png",
-      "skillId": "pillow-images",
-      "skillArgument": "Pillow_gen04",
-      "outputType": "PNG 图像"
-    },
-    {
-      "id": "PyPDF2_gen01",
-      "title": "提取 PDF 第 8 至 15 页",
-      "inputRoot": "work/skill-lab-v2/skillgenbench/inputs/PyPDF2_gen01",
-      "expectedOutput": "range.pdf",
-      "skillId": "pdf-inspect",
-      "skillArgument": "PyPDF2_gen01",
-      "outputType": "PDF 文档"
-    },
-    {
-      "id": "ScikitImage_gen04",
-      "title": "对灰度原图自动二值化",
-      "inputRoot": "work/skill-lab-v2/skillgenbench/inputs/ScikitImage_gen04",
-      "expectedOutput": "mask.png",
-      "skillId": "scikitimage-masks",
-      "skillArgument": "ScikitImage_gen04",
-      "outputType": "PNG 图像"
     }
   ],
   "skills": [

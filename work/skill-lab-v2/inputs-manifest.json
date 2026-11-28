@@ -82,27 +82,6 @@
           "path": "skill_evaluation/code_repo/scikitimage/ScikitImage_gen06/context/input/ScikitImage_gen06_input.png",
           "blob": "f9e14e224a5f946f1399242e9ebe69782ec95e57"
         }
-      ],
-      "Pillow_gen04": [
-        {
-          "file": "Pillow_gen04_input.jpg",
-          "path": "skill_evaluation/code_repo/pillow/Pillow_gen04/context/input/Pillow_gen04_input.jpg",
-          "blob": "1dca779cfeb173e2826fd1664fceeaafe7701ac3"
-        }
-      ],
-      "PyPDF2_gen01": [
-        {
-          "file": "PyPDF2_gen01_input.pdf",
-          "path": "skill_evaluation/code_repo/pypdf2/PyPDF2_gen01/context/input/PyPDF2_gen01_input.pdf",
-          "blob": "1f43b66bb327fd158f81f29536543e654a43cd43"
-        }
-      ],
-      "ScikitImage_gen04": [
-        {
-          "file": "ScikitImage_gen04_input.png",
-          "path": "skill_evaluation/code_repo/scikitimage/ScikitImage_gen04/context/input/ScikitImage_gen04_input.png",
-          "blob": "ed5cd11cfb50a81bea936738e65b10e89ab37fa5"
-        }
       ]
     }
   },
