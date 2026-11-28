@@ -48,4 +48,4 @@ $python = (Resolve-Path '.venv/Scripts/python.exe').Path
 & $python work/skill-lab-v2/replay_cases.py
 ```
 
-复跑结果默认写入 `outputs/typical-cases/`。提交的后端 [case1–case10.json](work/skill-lab-v2/cases)、[result1–result10.json](work/skill-lab-v2/results) 与 [10 条案例分析](https://github.com/liutianyu269-cloud/research/blob/week4-skill-defense/week4/skill-benchmark/case1-10-analysis.md) 可逐条核对。
+复跑结果默认写入 `outputs/typical-cases/`。提交的后端 [case1–case10.json](work/skill-lab-v2/cases)、[result1–result10.json](work/skill-lab-v2/results) 与 [10 条案例分析](https://github.com/liutianyu269-cloud/rsi-data-workbench/blob/rsi-data-spring-boot/CASES.md) 可逐条核对。
