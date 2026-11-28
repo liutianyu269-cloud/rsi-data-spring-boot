@@ -1,6 +1,6 @@
 # rsi-data-spring-boot
 
-第四周论文组 Skill 研究后端。基于课程 [rsi-skill-spring-boot](https://github.com/ymxiong/rsi-skill-spring-boot) 的 `ff6db08`，通过 RSI Flow 注册原子流程和组合流程。前端是 [rsi-data-platform](https://github.com/liutianyu269-cloud/rsi-data-platform)。
+第四周论文组 Skill 研究后端。基于课程 [rsi-skill-spring-boot](https://github.com/ymxiong/rsi-skill-spring-boot) 的 `ff6db08`，通过 RSI Flow 注册原子流程和组合流程。前端是 [rsi-data-platform](https://github.com/liutianyu269-cloud/rsi-data-workbench/tree/rsi-data-platform)，前端编排框架是 [rsi-data-visual](https://github.com/liutianyu269-cloud/rsi-data-workbench/tree/rsi-data-visual)。三分支的检出命令见[前端 README](https://github.com/liutianyu269-cloud/rsi-data-workbench/tree/rsi-data-platform#启动)。
 
 ## 准备环境
 
