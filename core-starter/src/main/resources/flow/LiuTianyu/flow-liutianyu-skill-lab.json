@@ -1,0 +1,58 @@
+{
+  "id": "@com.horsecoder.skilllab.liutianyu/MANUAL_SKILL_LAB",
+  "name": "MANUAL_SKILL_LAB",
+  "title": "刘添予 · 人工编排",
+  "type": "flow",
+  "params": [
+    {
+      "name": "structure",
+      "title": "编排请求",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "results": [
+    {
+      "name": "result",
+      "title": "执行结果",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "LIUTIANYU_DISPATCH",
+      "type": "event",
+      "title": "调度课程 Skill",
+      "reference": "LIUTIANYU_MANUAL_SKILL_DISPATCH",
+      "params": [
+        {
+          "name": "structure",
+          "title": "编排请求",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "title": "执行结果",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "LIUTIANYU_DISPATCH",
+      "condition": "true"
+    },
+    {
+      "source": "LIUTIANYU_DISPATCH",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}
