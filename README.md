@@ -1,6 +1,6 @@
 # rsi-data-spring-boot
 
-第四周论文组 Skill 研究后端。基于课程 [rsi-skill-spring-boot](https://github.com/ymxiong/rsi-skill-spring-boot) 的 `ff6db08`，通过 RSI Flow 注册原子流程和组合流程。前端是 [rsi-data-platform](https://github.com/liutianyu269-cloud/rsi-data-workbench/tree/rsi-data-platform)，前端编排框架是 [rsi-data-visual](https://github.com/liutianyu269-cloud/rsi-data-workbench/tree/rsi-data-visual)。三分支的检出命令见[前端 README](https://github.com/liutianyu269-cloud/rsi-data-workbench/tree/rsi-data-platform#启动)。
+第四周论文组 Skill 研究后端。基于课程 [rsi-skill-spring-boot](https://github.com/ymxiong/rsi-skill-spring-boot) 的 `ff6db08`，通过 RSI Flow 注册原子流程和组合流程。前端是 [rsi-data-platform](https://github.com/liutianyu269-cloud/rsi-data-platform)，前端编排框架是 [rsi-data-visual](https://github.com/liutianyu269-cloud/rsi-data-visual)。三个仓库的克隆命令见[前端 README](https://github.com/liutianyu269-cloud/rsi-data-platform#启动)。
 
 ## 准备环境
 
@@ -41,11 +41,11 @@ $catalog.datasets | Select-Object dataset
 
 按前端 README 开启人工编排工作台，选择案例后点「载入人工编排并注册 Skill」，再点「运行工作流」。案例 8 `PyPDF2_gtb03` 会运行三个节点并生成 `pdf_metadata.json`。
 
-也可以在后端根目录用与后端同宿主的 Python 复跑 10 条案例。脚本读取同级前端分支中的 `caseN.json`，核对生成的 RSI Flow 配置，并按流程 ID 执行。可加 `--case 8` 仅复跑案例 8。
+也可以在后端根目录用与后端同宿主的 Python 复跑 10 条案例。脚本读取同级前端仓库中的 `caseN.json`，核对生成的 RSI Flow 配置，并按流程 ID 执行。可加 `--case 8` 仅复跑案例 8。
 
 ```powershell
 $python = (Resolve-Path '.venv/Scripts/python.exe').Path
 & $python work/skill-lab-v2/replay_cases.py
 ```
 
-复跑结果默认写入 `outputs/typical-cases/`。提交的后端 [case1–case10.json](work/skill-lab-v2/cases)、[result1–result10.json](work/skill-lab-v2/results) 与 [10 条案例分析](CASES.md) 可逐条核对。
+复跑结果默认写入 `outputs/typical-cases/`。提交的后端 [case1–case10.json](work/skill-lab-v2/cases)、[result1–result10.json](work/skill-lab-v2/results) 与 [10 条案例分析](https://github.com/liutianyu269-cloud/research/blob/week4-skill-defense/week4/skill-benchmark/case1-10-analysis.md) 可逐条核对。
