@@ -1,0 +1,124 @@
+{
+  "caseNumber": 2,
+  "dataset": "gittaskbench",
+  "caseId": "Eparse_03",
+  "run": {
+    "id": "7b0373bf-b43e-4fa1-b0f3-ef733e9104e2",
+    "flowId": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/Eparse_03",
+    "status": "passed",
+    "directory": "work/skill-lab-v2/platform/runs/7b0373bf-b43e-4fa1-b0f3-ef733e9104e2",
+    "workflow": {
+      "dataset": "gittaskbench",
+      "caseId": "Eparse_03",
+      "nodes": [
+        {
+          "id": "node-inspect",
+          "skillId": "gtb-inspect-eparse-03",
+          "input": {
+            "from": "case",
+            "nodeId": null,
+            "port": "fixtures"
+          }
+        },
+        {
+          "id": "node-process",
+          "skillId": "gtb-excel-workbook-json",
+          "input": {
+            "from": "node",
+            "nodeId": "node-inspect",
+            "port": "artifact"
+          }
+        },
+        {
+          "id": "node-validate",
+          "skillId": "gtb-verify-eparse-03",
+          "input": {
+            "from": "node",
+            "nodeId": "node-process",
+            "port": "artifact"
+          }
+        }
+      ]
+    },
+    "nodes": [
+      {
+        "id": "node-inspect",
+        "skillId": "gtb-inspect-eparse-03",
+        "status": "passed",
+        "elapsedMs": 709,
+        "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-inspect-eparse-03",
+        "generation": 1,
+        "inputDirectory": "work/skill-lab-v2/gittaskbench/inputs/Eparse_03",
+        "outputType": "Excel 工作簿",
+        "outputDirectory": "work/skill-lab-v2/platform/runs/7b0373bf-b43e-4fa1-b0f3-ef733e9104e2/node-inspect/output",
+        "artifacts": [
+          {
+            "path": "Eparse_03_input.xlsx",
+            "bytes": 8575,
+            "sha256": "6f7de3fdf05ea5fa93d57c6d6cb7f904b569eb37b939c87464db0c59752470a9"
+          },
+          {
+            "path": "input-inspection.json",
+            "bytes": 49,
+            "sha256": "58a7761afde90df4bcabf2986ad30ed8241bd22ca3d8086b0447da7dce7b293a"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "node-process",
+        "skillId": "gtb-excel-workbook-json",
+        "status": "passed",
+        "elapsedMs": 1332,
+        "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-excel-workbook-json",
+        "generation": 1,
+        "inputDirectory": "work/skill-lab-v2/platform/runs/7b0373bf-b43e-4fa1-b0f3-ef733e9104e2/node-inspect/output",
+        "outputType": "UTF-8 JSON",
+        "outputDirectory": "work/skill-lab-v2/platform/runs/7b0373bf-b43e-4fa1-b0f3-ef733e9104e2/node-process/output",
+        "artifacts": [
+          {
+            "path": "workbook.json",
+            "bytes": 10332,
+            "sha256": "9fb180c43ce0361e5a24f948d3a53b23cc377d9f44f7dea32a68824f1989516b"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "node-validate",
+        "skillId": "gtb-verify-eparse-03",
+        "status": "passed",
+        "elapsedMs": 329,
+        "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-verify-eparse-03",
+        "generation": 1,
+        "inputDirectory": "work/skill-lab-v2/platform/runs/7b0373bf-b43e-4fa1-b0f3-ef733e9104e2/node-process/output",
+        "outputType": "UTF-8 JSON",
+        "outputDirectory": "work/skill-lab-v2/platform/runs/7b0373bf-b43e-4fa1-b0f3-ef733e9104e2/node-validate/output",
+        "artifacts": [
+          {
+            "path": "artifact-validation.json",
+            "bytes": 24,
+            "sha256": "d6eb14fd6089262633389596abfa8ab8554c919c607e8f59be2cfedd318efed7"
+          },
+          {
+            "path": "workbook.json",
+            "bytes": 10332,
+            "sha256": "9fb180c43ce0361e5a24f948d3a53b23cc377d9f44f7dea32a68824f1989516b"
+          }
+        ],
+        "error": null
+      }
+    ]
+  },
+  "validation": {
+    "cellRecords": 39
+  },
+  "expectedArtifacts": [
+    {
+      "path": "workbook.json",
+      "bytes": 10332,
+      "sha256": "9fb180c43ce0361e5a24f948d3a53b23cc377d9f44f7dea32a68824f1989516b"
+    }
+  ],
+  "matchesPriorArtifactSha256": true
+}

@@ -3,53 +3,6 @@
     "source": "SkillGenBench",
     "revision": "5a8bd61d8191e34fa1bbbffbff7f70db1d2a027d",
     "cases": {
-      "Eparse_gtb01": [
-        {
-          "file": "Eparse_gtb01_input/table_date.xlsx",
-          "path": "skill_evaluation/code_repo/eparse/Eparse_gtb01/context/input/Eparse_gtb01_input/table_date.xlsx",
-          "blob": "0c1e26d680bfa25b99fbef7397f9694cc7661a03"
-        },
-        {
-          "file": "Eparse_gtb01_input/table_epa.xlsx",
-          "path": "skill_evaluation/code_repo/eparse/Eparse_gtb01/context/input/Eparse_gtb01_input/table_epa.xlsx",
-          "blob": "331019b032f4bb9ba3510686078a59f6ce378027"
-        }
-      ],
-      "Eparse_gtb02": [
-        {
-          "file": "Eparse_gtb02_input.xlsx",
-          "path": "skill_evaluation/code_repo/eparse/Eparse_gtb02/context/input/Eparse_gtb02_input.xlsx",
-          "blob": "0c1e26d680bfa25b99fbef7397f9694cc7661a03"
-        }
-      ],
-      "MoviePy_gen01": [
-        {
-          "file": "MoviePy_gen01_input.webm",
-          "path": "skill_evaluation/code_repo/moviepy/MoviePy_gen01/context/input/MoviePy_gen01_input.webm",
-          "blob": "b71ddf12344ab8cd493012e70f9aea9adca7286f"
-        }
-      ],
-      "NeuroKit_gtb01": [
-        {
-          "file": "NeuroKit_gtb01_input.csv",
-          "path": "skill_evaluation/code_repo/neurokit/NeuroKit_gtb01/context/input/NeuroKit_gtb01_input.csv",
-          "blob": "ac0c36981c1b269e7a3e781d3c7ef527b016f02b"
-        }
-      ],
-      "NeuroKit_gtb02": [
-        {
-          "file": "NeuroKit_gtb02_input.csv",
-          "path": "skill_evaluation/code_repo/neurokit/NeuroKit_gtb02/context/input/NeuroKit_gtb02_input.csv",
-          "blob": "869c4e617c5450d25a499fa0b9eed6146bc6eb34"
-        }
-      ],
-      "NeuroKit_gtb03": [
-        {
-          "file": "NeuroKit_gtb03_input.csv",
-          "path": "skill_evaluation/code_repo/neurokit/NeuroKit_gtb03/context/input/NeuroKit_gtb03_input.csv",
-          "blob": "5fb94d5e6df20b2ab7ecf02eb425f53aee95386d"
-        }
-      ],
       "Pillow_gen01": [
         {
           "file": "Pillow_gen01_input.jpg",
@@ -62,18 +15,6 @@
           "file": "PyPDF2_gtb03_input.pdf",
           "path": "skill_evaluation/code_repo/pypdf2/PyPDF2_gtb03/context/input/PyPDF2_gtb03_input.pdf",
           "blob": "f2290d36cddc9b61b0dd4200977663abd4e35423"
-        }
-      ],
-      "ScikitImage_gen05": [
-        {
-          "file": "ScikitImage_gen05_input/search_image.png",
-          "path": "skill_evaluation/code_repo/scikitimage/ScikitImage_gen05/context/input/ScikitImage_gen05_input/search_image.png",
-          "blob": "6cf3dfea211c951cd8877ae20b01168e2e23d75c"
-        },
-        {
-          "file": "ScikitImage_gen05_input/template_10x10.png",
-          "path": "skill_evaluation/code_repo/scikitimage/ScikitImage_gen05/context/input/ScikitImage_gen05_input/template_10x10.png",
-          "blob": "b23d8cd241ac54b0df67dd868c9514365cb85f2b"
         }
       ],
       "ScikitImage_gen06": [
@@ -90,31 +31,11 @@
     "revision": "df188a73013393d036442bfb0f323c4c995fa5e1",
     "cases": {
       "Faker_01": [],
-      "Faker_02": [],
-      "PyPDF2_01": [
-        {
-          "file": "PyPDF2_01_input.pdf",
-          "path": "queries/PyPDF2_01/input/PyPDF2_01_input.pdf",
-          "blob": "ad7182fcef9b57b67585e7513499b43bca82cab6"
-        }
-      ],
       "PyPDF2_02": [
         {
           "file": "PyPDF2_02_input.pdf",
           "path": "queries/PyPDF2_02/input/PyPDF2_02_input.pdf",
           "blob": "608056d8f23060abfbb56e50367443049dd318db"
-        }
-      ],
-      "Eparse_01": [
-        {
-          "file": "Eparse_01_input/table_date.xlsx",
-          "path": "queries/Eparse_01/input/Eparse_01_input/table_date.xlsx",
-          "blob": "0c1e26d680bfa25b99fbef7397f9694cc7661a03"
-        },
-        {
-          "file": "Eparse_01_input/table_epa.xlsx",
-          "path": "queries/Eparse_01/input/Eparse_01_input/table_epa.xlsx",
-          "blob": "331019b032f4bb9ba3510686078a59f6ce378027"
         }
       ],
       "Eparse_02": [
@@ -138,39 +59,11 @@
           "blob": "331019b032f4bb9ba3510686078a59f6ce378027"
         }
       ],
-      "NeuroKit_01": [
-        {
-          "file": "NeuroKit_inout_01.csv",
-          "path": "queries/NeuroKit_01/input/NeuroKit_inout_01.csv",
-          "blob": "ac0c36981c1b269e7a3e781d3c7ef527b016f02b"
-        }
-      ],
-      "Faker_03": [
-        {
-          "file": "Faker_03_input.txt",
-          "path": "queries/Faker_03/input/Faker_03_input.txt",
-          "blob": "155bc6f7cc2531ac1c0ecc5ccdcfcb6ba9925f83"
-        }
-      ],
-      "PDFPlumber_01": [
-        {
-          "file": "PDFPlumber_01_input.pdf",
-          "path": "queries/PDFPlumber_01/input/PDFPlumber_01_input.pdf",
-          "blob": "ad7182fcef9b57b67585e7513499b43bca82cab6"
-        }
-      ],
       "PDFPlumber_02": [
         {
           "file": "PDFPlumber_02_input.pdf",
           "path": "queries/PDFPlumber_02/input/PDFPlumber_02_input.pdf",
           "blob": "09fc7e5419d3bf1faafb10c85f564f7f469f5dce"
-        }
-      ],
-      "PDFPlumber_03": [
-        {
-          "file": "PDFPlumber_03_input.pdf",
-          "path": "queries/PDFPlumber_03/input/PDFPlumber_03_input.pdf",
-          "blob": "61b74e3c13747a30d12aa5afd0e258db42f28407"
         }
       ],
       "Trafilatura_01": [

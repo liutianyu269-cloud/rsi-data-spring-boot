@@ -1,0 +1,128 @@
+{
+  "caseNumber": 10,
+  "dataset": "skillgenbench",
+  "caseId": "ScikitImage_gen06",
+  "run": {
+    "id": "42dc338d-098e-4fd1-bbc6-befe40c389c0",
+    "flowId": "@com.horsecoder.skilllab.liutianyu/workflow/skillgenbench/ScikitImage_gen06",
+    "status": "passed",
+    "directory": "work/skill-lab-v2/platform/runs/42dc338d-098e-4fd1-bbc6-befe40c389c0",
+    "workflow": {
+      "dataset": "skillgenbench",
+      "caseId": "ScikitImage_gen06",
+      "nodes": [
+        {
+          "id": "node-inspect",
+          "skillId": "identify-mask-input",
+          "input": {
+            "from": "case",
+            "nodeId": null,
+            "port": "fixtures"
+          }
+        },
+        {
+          "id": "node-process",
+          "skillId": "scikitimage-masks",
+          "input": {
+            "from": "node",
+            "nodeId": "node-inspect",
+            "port": "artifact"
+          }
+        },
+        {
+          "id": "node-validate",
+          "skillId": "check-png-mask",
+          "input": {
+            "from": "node",
+            "nodeId": "node-process",
+            "port": "artifact"
+          }
+        }
+      ]
+    },
+    "nodes": [
+      {
+        "id": "node-inspect",
+        "skillId": "identify-mask-input",
+        "status": "passed",
+        "elapsedMs": 283,
+        "flowId": "@com.horsecoder.skilllab.liutianyu/v2/identify-mask-input",
+        "generation": 1,
+        "inputDirectory": "work/skill-lab-v2/skillgenbench/inputs/ScikitImage_gen06",
+        "outputType": "PNG 图像",
+        "outputDirectory": "work/skill-lab-v2/platform/runs/42dc338d-098e-4fd1-bbc6-befe40c389c0/node-inspect/output",
+        "artifacts": [
+          {
+            "path": "input-inspection.json",
+            "bytes": 101,
+            "sha256": "93a67701631d221b06d495128c34a8c4ec1bf12d2351b698397be389a1e2e0e6"
+          },
+          {
+            "path": "ScikitImage_gen06_input.png",
+            "bytes": 687,
+            "sha256": "ecb3dbaa50572ab8917976d2d5b8b986fa2071ad8cdacd50ca8c1d58f84db62b"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "node-process",
+        "skillId": "scikitimage-masks",
+        "status": "passed",
+        "elapsedMs": 990,
+        "flowId": "@com.horsecoder.skilllab.liutianyu/v2/scikitimage-masks",
+        "generation": 1,
+        "inputDirectory": "work/skill-lab-v2/platform/runs/42dc338d-098e-4fd1-bbc6-befe40c389c0/node-inspect/output",
+        "outputType": "PNG 图像",
+        "outputDirectory": "work/skill-lab-v2/platform/runs/42dc338d-098e-4fd1-bbc6-befe40c389c0/node-process/output",
+        "artifacts": [
+          {
+            "path": "mask.png",
+            "bytes": 687,
+            "sha256": "ecb3dbaa50572ab8917976d2d5b8b986fa2071ad8cdacd50ca8c1d58f84db62b"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "node-validate",
+        "skillId": "check-png-mask",
+        "status": "passed",
+        "elapsedMs": 483,
+        "flowId": "@com.horsecoder.skilllab.liutianyu/v2/check-png-mask",
+        "generation": 2,
+        "inputDirectory": "work/skill-lab-v2/platform/runs/42dc338d-098e-4fd1-bbc6-befe40c389c0/node-process/output",
+        "outputType": "PNG 图像",
+        "outputDirectory": "work/skill-lab-v2/platform/runs/42dc338d-098e-4fd1-bbc6-befe40c389c0/node-validate/output",
+        "artifacts": [
+          {
+            "path": "artifact-validation.json",
+            "bytes": 69,
+            "sha256": "c5b2715440e1b50b6c497e4003e163949ce860c237638e115ed14ea2e160d538"
+          },
+          {
+            "path": "mask.png",
+            "bytes": 687,
+            "sha256": "ecb3dbaa50572ab8917976d2d5b8b986fa2071ad8cdacd50ca8c1d58f84db62b"
+          }
+        ],
+        "error": null
+      }
+    ]
+  },
+  "validation": {
+    "size": [
+      200,
+      200
+    ],
+    "foregroundFraction": 0.0117
+  },
+  "expectedArtifacts": [
+    {
+      "path": "mask.png",
+      "bytes": 687,
+      "sha256": "ecb3dbaa50572ab8917976d2d5b8b986fa2071ad8cdacd50ca8c1d58f84db62b"
+    }
+  ],
+  "matchesPriorArtifactSha256": true
+}
