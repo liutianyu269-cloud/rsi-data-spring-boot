@@ -1,0 +1,24 @@
+{
+  "caseId": "PyPDF2_02",
+  "dataset": "gittaskbench",
+  "group": "free",
+  "requests": 2,
+  "possibleRequests": 2,
+  "generated": true,
+  "registered": true,
+  "executed": true,
+  "submitted": true,
+  "score": 1,
+  "stop": "已交付",
+  "runId": "c716de10-290b-49f2-93a9-bd15a069aa35",
+  "executionStatus": "passed",
+  "submitNode": "node-4",
+  "elapsedSeconds": 10.53,
+  "judge": {
+    "Process": true,
+    "Result": true,
+    "sha256": "b8bfb67aeb272538a9e1a6234baf3fb1edb9b5ee88e16e4fd5118495c7ea4785",
+    "exitCode": 0
+  },
+  "grading": "有效评分"
+}

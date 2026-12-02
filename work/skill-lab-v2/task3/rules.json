@@ -1,0 +1,122 @@
+[
+  {
+    "id": "R1",
+    "condition": "逐单元格导出 JSON Lines",
+    "rule": "逐格导出工作簿时先识别工作表及使用范围，导出后回读行记录，检查坐标、工作表名与原值。",
+    "dependency": "处理节点读取检查阶段转发的输入，验收节点读取处理节点产物。",
+    "source": "GitTaskBench/platform/Eparse_02-workflow.json",
+    "historicalNodes": [
+      "parse-workbook",
+      "gtb-excel-eparse",
+      "check-cell-jsonl"
+    ]
+  },
+  {
+    "id": "R2",
+    "condition": "Excel 工作簿导出 JSON",
+    "rule": "工作簿整体转 JSON 时先识别工作表与行列结构，再导出嵌套数据，回读 JSON 检查表名和数据范围。",
+    "dependency": "处理节点读取检查阶段转发的输入，验收节点读取处理节点产物。",
+    "source": "GitTaskBench/platform/Eparse_03-workflow.json",
+    "historicalNodes": [
+      "gtb-inspect-eparse-03",
+      "gtb-excel-workbook-json",
+      "gtb-verify-eparse-03"
+    ]
+  },
+  {
+    "id": "R3",
+    "condition": "导出 ECG 的 R/P 峰位置",
+    "rule": "ECG 峰定位时先检查信号列和采样条件，再计算并导出，回读两类峰的位置和 CSV 列。",
+    "dependency": "处理节点读取检查阶段转发的输入，验收节点读取处理节点产物。",
+    "source": "GitTaskBench/platform/NeuroKit_02-workflow.json",
+    "historicalNodes": [
+      "identify-signal",
+      "gtb-neurokit-signals",
+      "check-signal-csv"
+    ]
+  },
+  {
+    "id": "R4",
+    "condition": "提取网页文章正文",
+    "rule": "网页正文提取时先识别固定 HTML 输入，再提取正文，回读文本检查正文是否非空、是否混入大量导航内容。",
+    "dependency": "处理节点读取检查阶段转发的输入，验收节点读取处理节点产物。",
+    "source": "GitTaskBench/platform/Trafilatura_01-workflow.json",
+    "historicalNodes": [
+      "gtb-inspect-trafilatura-01",
+      "gtb-web-article",
+      "gtb-verify-trafilatura-01"
+    ]
+  },
+  {
+    "id": "R5",
+    "condition": "提取 PDF 前两页表格",
+    "rule": "PDF 表格提取时先确定页范围与表格结构，再提取前两页表格，回读 CSV 检查表格列和记录。",
+    "dependency": "处理节点读取检查阶段转发的输入，验收节点读取处理节点产物。",
+    "source": "GitTaskBench/platform/PDFPlumber_02-workflow.json",
+    "historicalNodes": [
+      "gtb-inspect-pdfplumber-02",
+      "gtb-pdfplumber-tables",
+      "gtb-verify-pdfplumber-02"
+    ]
+  },
+  {
+    "id": "R6",
+    "condition": "将 PDF 拆成独立单页文件",
+    "rule": "拆分 PDF 时先识别源文档页数，再逐页输出，回读检查文件数量与每份页数。",
+    "dependency": "处理节点读取检查阶段转发的输入，验收节点读取处理节点产物。",
+    "source": "GitTaskBench/platform/PyPDF2_02-workflow.json",
+    "historicalNodes": [
+      "gtb-inspect-pdf-pages",
+      "pypdf-page-operations",
+      "gtb-verify-pypdf2-02"
+    ]
+  },
+  {
+    "id": "R7",
+    "condition": "替换为合成文本",
+    "rule": "文本替换时先检查输入编码和文本结构，再生成替换文本，回读检查内容有变化且文件可读。",
+    "dependency": "处理节点读取检查阶段转发的输入，验收节点读取处理节点产物。",
+    "source": "GitTaskBench/platform/Faker_03-workflow.json",
+    "historicalNodes": [
+      "gtb-inspect-faker-03",
+      "gtb-faker-text",
+      "gtb-verify-faker-03"
+    ]
+  },
+  {
+    "id": "R8",
+    "condition": "提取 EDA 的 SCR 起点、峰值位置与高度",
+    "rule": "EDA 事件提取时先检查信号列和采样率，再生成事件指标，回读检查 CSV 中三组指标的形状。",
+    "dependency": "处理节点读取检查阶段转发的输入，验收节点读取处理节点产物。",
+    "source": "GitTaskBench/platform/NeuroKit_01-workflow.json",
+    "historicalNodes": [
+      "gtb-inspect-neurokit-01",
+      "gtb-neurokit-scr-events",
+      "gtb-verify-neurokit-01"
+    ]
+  },
+  {
+    "id": "R9",
+    "condition": "提取 PDF 中的电子邮件地址",
+    "rule": "PDF 邮箱提取时先识别可读页面，再从页面文本提取地址，回读检查地址格式和输出行。",
+    "dependency": "处理节点读取检查阶段转发的输入，验收节点读取处理节点产物。",
+    "source": "GitTaskBench/platform/PDFPlumber_03-workflow.json",
+    "historicalNodes": [
+      "gtb-inspect-pdfplumber-03",
+      "gtb-pdfplumber-emails",
+      "gtb-verify-pdfplumber-03"
+    ]
+  },
+  {
+    "id": "R10",
+    "condition": "导出 PDF 文档元数据",
+    "rule": "PDF 元数据导出时先读取文档属性，再序列化，回读 JSON 核对题面列举的属性和源文档的一致性。",
+    "dependency": "处理节点读取检查阶段转发的输入，验收节点读取处理节点产物。",
+    "source": "SkillGenBench/platform/PyPDF2_gtb03-workflow.json",
+    "historicalNodes": [
+      "parse-pdf",
+      "pdf-inspect",
+      "check-metadata-json"
+    ]
+  }
+]

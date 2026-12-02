@@ -1,0 +1,141 @@
+{
+  "id": "bff6fb03-18cd-4f15-b5f3-b91b1fcedcd3",
+  "flowId": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/PDFPlumber_03",
+  "status": "passed",
+  "directory": "work/skill-lab-v2/platform/runs/bff6fb03-18cd-4f15-b5f3-b91b1fcedcd3",
+  "workflow": {
+    "dataset": "gittaskbench",
+    "caseId": "PDFPlumber_03",
+    "nodes": [
+      {
+        "id": "node-inspect-pdf",
+        "skillId": "gtb-inspect-pdfplumber-03",
+        "input": {
+          "from": "case",
+          "nodeId": null,
+          "port": "fixtures"
+        }
+      },
+      {
+        "id": "node-extract-emails",
+        "skillId": "gtb-pdfplumber-emails",
+        "input": {
+          "from": "node",
+          "nodeId": "node-inspect-pdf",
+          "port": "artifact"
+        }
+      },
+      {
+        "id": "node-verify-emails",
+        "skillId": "gtb-verify-pdfplumber-03",
+        "input": {
+          "from": "node",
+          "nodeId": "node-extract-emails",
+          "port": "artifact"
+        }
+      },
+      {
+        "id": "node-check-artifact",
+        "skillId": "verify-expected-artifact",
+        "input": {
+          "from": "node",
+          "nodeId": "node-verify-emails",
+          "port": "artifact"
+        }
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node-inspect-pdf",
+      "skillId": "gtb-inspect-pdfplumber-03",
+      "status": "passed",
+      "elapsedMs": 422,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-inspect-pdfplumber-03",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/gittaskbench/inputs/PDFPlumber_03",
+      "outputType": "PDF 文档",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/bff6fb03-18cd-4f15-b5f3-b91b1fcedcd3/node-inspect-pdf/output",
+      "artifacts": [
+        {
+          "path": "input-inspection.json",
+          "bytes": 17,
+          "sha256": "252137275b110a3edc311f73319f4aa3c461079d523e4556635640daf28504ec"
+        },
+        {
+          "path": "PDFPlumber_03_input.pdf",
+          "bytes": 1826244,
+          "sha256": "39e9d5e5876c0fc833fdc01e84019a0f5d2f74a203cf99070d359ac20603de45"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-extract-emails",
+      "skillId": "gtb-pdfplumber-emails",
+      "status": "passed",
+      "elapsedMs": 464,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-pdfplumber-emails",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/bff6fb03-18cd-4f15-b5f3-b91b1fcedcd3/node-inspect-pdf/output",
+      "outputType": "UTF-8 文本",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/bff6fb03-18cd-4f15-b5f3-b91b1fcedcd3/node-extract-emails/output",
+      "artifacts": [
+        {
+          "path": "emails.txt",
+          "bytes": 18,
+          "sha256": "862f4fbb497e9357d110546fa6c54607c53db49da9a343fe45b9dd7870b0667e"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-verify-emails",
+      "skillId": "gtb-verify-pdfplumber-03",
+      "status": "passed",
+      "elapsedMs": 205,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-verify-pdfplumber-03",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/bff6fb03-18cd-4f15-b5f3-b91b1fcedcd3/node-extract-emails/output",
+      "outputType": "UTF-8 文本",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/bff6fb03-18cd-4f15-b5f3-b91b1fcedcd3/node-verify-emails/output",
+      "artifacts": [
+        {
+          "path": "artifact-validation.json",
+          "bytes": 18,
+          "sha256": "48f089d522def6f47aa3e9bc0fc0dae4b67e0463aa0ab9195fa6f4ada7f64161"
+        },
+        {
+          "path": "emails.txt",
+          "bytes": 18,
+          "sha256": "862f4fbb497e9357d110546fa6c54607c53db49da9a343fe45b9dd7870b0667e"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-check-artifact",
+      "skillId": "verify-expected-artifact",
+      "status": "passed",
+      "elapsedMs": 3,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/verify-expected-artifact",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/bff6fb03-18cd-4f15-b5f3-b91b1fcedcd3/node-verify-emails/output",
+      "outputType": "UTF-8 文本",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/bff6fb03-18cd-4f15-b5f3-b91b1fcedcd3/node-verify-emails/output",
+      "artifacts": [
+        {
+          "path": "artifact-validation.json",
+          "bytes": 18,
+          "sha256": "48f089d522def6f47aa3e9bc0fc0dae4b67e0463aa0ab9195fa6f4ada7f64161"
+        },
+        {
+          "path": "emails.txt",
+          "bytes": 18,
+          "sha256": "862f4fbb497e9357d110546fa6c54607c53db49da9a343fe45b9dd7870b0667e"
+        }
+      ],
+      "error": null
+    }
+  ]
+}

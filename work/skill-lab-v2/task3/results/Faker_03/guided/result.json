@@ -1,0 +1,24 @@
+{
+  "caseId": "Faker_03",
+  "dataset": "gittaskbench",
+  "group": "guided",
+  "requests": 1,
+  "possibleRequests": 1,
+  "generated": true,
+  "registered": true,
+  "executed": true,
+  "submitted": true,
+  "score": 1,
+  "stop": "已交付",
+  "runId": "1e2f8281-62fb-49e7-b639-637126f77a8c",
+  "executionStatus": "passed",
+  "submitNode": "node-verify",
+  "elapsedSeconds": 1.8,
+  "judge": {
+    "Process": true,
+    "Result": true,
+    "sha256": "446c8d73b8f0e603e722d7759294b9301366f20483f64947f890b4c2ccad2e7e",
+    "exitCode": 0
+  },
+  "grading": "有效评分"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "790fa815-ec40-488d-bbbd-c1e8017917be",
+  "object": "chat.completion",
+  "created": 1796200312,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"nodes\":[{\"id\":\"node-parse-workbook\",\"skillId\":\"parse-workbook\",\"input\":{\"from\":\"case\",\"port\":\"fixtures\"}},{\"id\":\"node-gtb-excel-eparse\",\"skillId\":\"gtb-excel-eparse\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-parse-workbook\",\"port\":\"artifact\"}},{\"id\":\"node-check-cell-jsonl\",\"skillId\":\"check-cell-jsonl\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-gtb-excel-eparse\",\"port\":\"artifact\"}}],\"submitNode\":\"node-check-cell-jsonl\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4645,
+    "completion_tokens": 161,
+    "total_tokens": 4806,
+    "prompt_tokens_details": {
+      "cached_tokens": 3661
+    },
+    "prompt_cache_hit_tokens": 3661,
+    "prompt_cache_miss_tokens": 984
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+}

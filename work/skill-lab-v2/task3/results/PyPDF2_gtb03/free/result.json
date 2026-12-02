@@ -1,0 +1,24 @@
+{
+  "caseId": "PyPDF2_gtb03",
+  "dataset": "skillgenbench",
+  "group": "free",
+  "requests": 1,
+  "possibleRequests": 1,
+  "generated": true,
+  "registered": true,
+  "executed": true,
+  "submitted": true,
+  "score": 1,
+  "stop": "已交付",
+  "runId": "3772efbd-9e68-485c-b920-d0c61c149393",
+  "executionStatus": "passed",
+  "submitNode": "node-verify-artifact",
+  "elapsedSeconds": 2.42,
+  "judge": {
+    "Process": true,
+    "Result": true,
+    "sha256": "56f52c90334a9acc8e3e69c09c4bd06d5a2d87e5180bf91f88d76f7de1677c0c",
+    "exitCode": 0
+  },
+  "grading": "有效评分"
+}

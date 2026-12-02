@@ -1,0 +1,280 @@
+{
+  "id": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/PDFPlumber_03",
+  "name": "PDFPlumber_03",
+  "type": "flow",
+  "title": "提取 PDF 中的电子邮件地址",
+  "description": null,
+  "params": [],
+  "results": [
+    {
+      "name": "result",
+      "title": null,
+      "description": null,
+      "type": "String",
+      "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/PDFPlumber_03",
+      "parse": null,
+      "notnull": true,
+      "defaultValue": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "prepare-workflow",
+      "type": "event",
+      "title": null,
+      "async": null,
+      "method": null,
+      "reference": "LIUTIANYU_V2_BEGIN_WORKFLOW",
+      "params": [
+        {
+          "name": "workflowId",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/PDFPlumber_03/bind/prepare-workflow",
+          "notnull": false,
+          "defaultValue": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/PDFPlumber_03"
+        }
+      ],
+      "results": [],
+      "schedule": null,
+      "content": null,
+      "contentImports": null
+    },
+    {
+      "id": "node-inspect-pdf",
+      "type": "flow",
+      "title": null,
+      "async": null,
+      "method": null,
+      "reference": "@com.horsecoder.skilllab.liutianyu/v2/gtb-inspect-pdfplumber-03",
+      "params": [
+        {
+          "name": "payload",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/PDFPlumber_03/bind/node-inspect-pdf",
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/PDFPlumber_03",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        },
+        {
+          "name": "proceed",
+          "title": null,
+          "description": null,
+          "type": "Boolean",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/PDFPlumber_03",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "schedule": null,
+      "content": null,
+      "contentImports": null
+    },
+    {
+      "id": "node-extract-emails",
+      "type": "flow",
+      "title": null,
+      "async": null,
+      "method": null,
+      "reference": "@com.horsecoder.skilllab.liutianyu/v2/gtb-pdfplumber-emails",
+      "params": [
+        {
+          "name": "payload",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/PDFPlumber_03/bind/node-extract-emails",
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/PDFPlumber_03",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        },
+        {
+          "name": "proceed",
+          "title": null,
+          "description": null,
+          "type": "Boolean",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/PDFPlumber_03",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "schedule": null,
+      "content": null,
+      "contentImports": null
+    },
+    {
+      "id": "node-verify-emails",
+      "type": "flow",
+      "title": null,
+      "async": null,
+      "method": null,
+      "reference": "@com.horsecoder.skilllab.liutianyu/v2/gtb-verify-pdfplumber-03",
+      "params": [
+        {
+          "name": "payload",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/PDFPlumber_03/bind/node-verify-emails",
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/PDFPlumber_03",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        },
+        {
+          "name": "proceed",
+          "title": null,
+          "description": null,
+          "type": "Boolean",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/PDFPlumber_03",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "schedule": null,
+      "content": null,
+      "contentImports": null
+    },
+    {
+      "id": "node-check-artifact",
+      "type": "flow",
+      "title": null,
+      "async": null,
+      "method": null,
+      "reference": "@com.horsecoder.skilllab.liutianyu/v2/verify-expected-artifact",
+      "params": [
+        {
+          "name": "payload",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/PDFPlumber_03/bind/node-check-artifact",
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/PDFPlumber_03",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        },
+        {
+          "name": "proceed",
+          "title": null,
+          "description": null,
+          "type": "Boolean",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/PDFPlumber_03",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "schedule": null,
+      "content": null,
+      "contentImports": null
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "prepare-workflow",
+      "condition": "true",
+      "scope": null
+    },
+    {
+      "source": "prepare-workflow",
+      "target": "node-inspect-pdf",
+      "condition": "true",
+      "scope": null
+    },
+    {
+      "source": "node-inspect-pdf",
+      "target": "node-extract-emails",
+      "condition": "proceed == true",
+      "scope": null
+    },
+    {
+      "source": "node-inspect-pdf",
+      "target": "end",
+      "condition": "default",
+      "scope": null
+    },
+    {
+      "source": "node-extract-emails",
+      "target": "node-verify-emails",
+      "condition": "proceed == true",
+      "scope": null
+    },
+    {
+      "source": "node-extract-emails",
+      "target": "end",
+      "condition": "default",
+      "scope": null
+    },
+    {
+      "source": "node-verify-emails",
+      "target": "node-check-artifact",
+      "condition": "proceed == true",
+      "scope": null
+    },
+    {
+      "source": "node-verify-emails",
+      "target": "end",
+      "condition": "default",
+      "scope": null
+    },
+    {
+      "source": "node-check-artifact",
+      "target": "end",
+      "condition": "true",
+      "scope": null
+    }
+  ],
+  "strategies": [],
+  "models": [],
+  "schedule": null
+}

@@ -1,0 +1,28 @@
+{
+  "id": "80f7ca2e-3f92-43b8-a916-894294df5530",
+  "object": "chat.completion",
+  "created": 1796200438,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"nodes\":[{\"id\":\"node-inspect-pdf\",\"skillId\":\"gtb-inspect-pdfplumber-02\",\"input\":{\"from\":\"case\",\"port\":\"fixtures\"}},{\"id\":\"node-extract-tables\",\"skillId\":\"gtb-pdfplumber-tables\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-inspect-pdf\",\"port\":\"artifact\"}},{\"id\":\"node-verify-tables\",\"skillId\":\"gtb-verify-pdfplumber-02\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-extract-tables\",\"port\":\"artifact\"}}],\"submitNode\":\"node-verify-tables\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3576,
+    "completion_tokens": 172,
+    "total_tokens": 3748,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3576
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+}

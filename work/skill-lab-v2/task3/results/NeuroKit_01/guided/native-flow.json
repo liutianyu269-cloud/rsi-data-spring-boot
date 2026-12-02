@@ -1,0 +1,224 @@
+{
+  "id": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_01",
+  "name": "NeuroKit_01",
+  "type": "flow",
+  "title": "提取 EDA 的 SCR 起点、峰值位置与高度",
+  "description": null,
+  "params": [],
+  "results": [
+    {
+      "name": "result",
+      "title": null,
+      "description": null,
+      "type": "String",
+      "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_01",
+      "parse": null,
+      "notnull": true,
+      "defaultValue": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "prepare-workflow",
+      "type": "event",
+      "title": null,
+      "async": null,
+      "method": null,
+      "reference": "LIUTIANYU_V2_BEGIN_WORKFLOW",
+      "params": [
+        {
+          "name": "workflowId",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_01/bind/prepare-workflow",
+          "notnull": false,
+          "defaultValue": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_01"
+        }
+      ],
+      "results": [],
+      "schedule": null,
+      "content": null,
+      "contentImports": null
+    },
+    {
+      "id": "node-inspect-eda",
+      "type": "flow",
+      "title": null,
+      "async": null,
+      "method": null,
+      "reference": "@com.horsecoder.skilllab.liutianyu/v2/gtb-inspect-neurokit-01",
+      "params": [
+        {
+          "name": "payload",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_01/bind/node-inspect-eda",
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_01",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        },
+        {
+          "name": "proceed",
+          "title": null,
+          "description": null,
+          "type": "Boolean",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_01",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "schedule": null,
+      "content": null,
+      "contentImports": null
+    },
+    {
+      "id": "node-scr-events",
+      "type": "flow",
+      "title": null,
+      "async": null,
+      "method": null,
+      "reference": "@com.horsecoder.skilllab.liutianyu/v2/gtb-neurokit-scr-events",
+      "params": [
+        {
+          "name": "payload",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_01/bind/node-scr-events",
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_01",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        },
+        {
+          "name": "proceed",
+          "title": null,
+          "description": null,
+          "type": "Boolean",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_01",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "schedule": null,
+      "content": null,
+      "contentImports": null
+    },
+    {
+      "id": "node-verify-scr",
+      "type": "flow",
+      "title": null,
+      "async": null,
+      "method": null,
+      "reference": "@com.horsecoder.skilllab.liutianyu/v2/gtb-verify-neurokit-01",
+      "params": [
+        {
+          "name": "payload",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_01/bind/node-verify-scr",
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_01",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        },
+        {
+          "name": "proceed",
+          "title": null,
+          "description": null,
+          "type": "Boolean",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_01",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "schedule": null,
+      "content": null,
+      "contentImports": null
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "prepare-workflow",
+      "condition": "true",
+      "scope": null
+    },
+    {
+      "source": "prepare-workflow",
+      "target": "node-inspect-eda",
+      "condition": "true",
+      "scope": null
+    },
+    {
+      "source": "node-inspect-eda",
+      "target": "node-scr-events",
+      "condition": "proceed == true",
+      "scope": null
+    },
+    {
+      "source": "node-inspect-eda",
+      "target": "end",
+      "condition": "default",
+      "scope": null
+    },
+    {
+      "source": "node-scr-events",
+      "target": "node-verify-scr",
+      "condition": "proceed == true",
+      "scope": null
+    },
+    {
+      "source": "node-scr-events",
+      "target": "end",
+      "condition": "default",
+      "scope": null
+    },
+    {
+      "source": "node-verify-scr",
+      "target": "end",
+      "condition": "true",
+      "scope": null
+    }
+  ],
+  "strategies": [],
+  "models": [],
+  "schedule": null
+}

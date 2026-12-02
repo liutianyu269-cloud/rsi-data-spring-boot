@@ -1,1 +1,7 @@
 * text=auto
+
+# Preserve the original bytes used by the experiment's SHA-256 checks.
+work/skill-lab-v2/task3/article.html -text
+work/skill-lab-v2/task3/cases.json -text
+work/skill-lab-v2/task3/rules.json -text
+work/skill-lab-v2/task3/results/** -text

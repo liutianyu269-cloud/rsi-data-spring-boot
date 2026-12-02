@@ -1,0 +1,28 @@
+{
+  "id": "93a8d784-718b-4dd4-b5ea-99e6814aad6d",
+  "object": "chat.completion",
+  "created": 1796200463,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"nodes\":[{\"id\":\"node-inspect\",\"skillId\":\"gtb-inspect-faker-03\",\"input\":{\"from\":\"case\",\"port\":\"fixtures\"}},{\"id\":\"node-faker\",\"skillId\":\"gtb-faker-text\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-inspect\",\"port\":\"artifact\"}},{\"id\":\"node-verify\",\"skillId\":\"gtb-verify-faker-03\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-faker\",\"port\":\"artifact\"}},{\"id\":\"node-check\",\"skillId\":\"verify-expected-artifact\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-verify\",\"port\":\"artifact\"}}],\"submitNode\":\"node-check\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3563,
+    "completion_tokens": 189,
+    "total_tokens": 3752,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3563
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+}

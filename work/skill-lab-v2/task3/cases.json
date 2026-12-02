@@ -1,0 +1,103 @@
+[
+  {
+    "dataset": "gittaskbench",
+    "id": "Eparse_02",
+    "statement": "根据仓库内容，怎么指定excel的单元格信息自动序列化解析，提取包括 row（行号）、column（列号）、value（单元格内容）、type（值的数据类型）、c_header（列头信息）、r_header（行头信息）、excel_RC（Excel 坐标，如 A1）、sheet（工作表名称）和 f_name（文件名）等字段，并将所有单元格的解析结果按 JSON 行格式逐行写入一个 txt 文件，每行对应一个单元格的结构化信息?",
+    "output": "eparse_cells.jsonl",
+    "revision": "df188a73013393d036442bfb0f323c4c995fa5e1",
+    "files": {
+      "Eparse_02_input.xlsx": "08cb7fd475dc9fb02569663d50ffa02a2b55f9ea8cee774bc6ff941fe46c1a8c"
+    }
+  },
+  {
+    "dataset": "gittaskbench",
+    "id": "Eparse_03",
+    "statement": "根据仓库内容，怎么解析excel为json格式?",
+    "output": "workbook.json",
+    "revision": "df188a73013393d036442bfb0f323c4c995fa5e1",
+    "files": {
+      "Eparse_03_input.xlsx": "6f7de3fdf05ea5fa93d57c6d6cb7f904b569eb37b939c87464db0c59752470a9"
+    }
+  },
+  {
+    "dataset": "gittaskbench",
+    "id": "NeuroKit_02",
+    "statement": "根据仓库内容，对于采样率为150的ECG（心电图）数据，提取ECG_R_Peaks，ECG_P_Peaks两个指标，成csv,每一列为一个指标，单元格的值为[value1,value2,...]的结构",
+    "output": "ecg_peaks.csv",
+    "revision": "df188a73013393d036442bfb0f323c4c995fa5e1",
+    "files": {
+      "NeuroKit_02_input_01.csv": "b8033623792b31d52744542f79cd10eadb1de4de0231482e87dcb26b605a2b6b"
+    }
+  },
+  {
+    "dataset": "gittaskbench",
+    "id": "Trafilatura_01",
+    "statement": "根据仓库内容，提取https://github.blog/2019-03-29-leader-spotlight-erin-spiceland/网页的内容?",
+    "output": "article.txt",
+    "revision": "df188a73013393d036442bfb0f323c4c995fa5e1",
+    "files": {
+      "article.html": "9e39c6b3bc89cb0fc03c7b2f5be14e08b422fd39425ddcd97cd5b433c268013e",
+      "Trafilatura_01_input.txt": "1ad91a7a2fa58168cebdfac5e3ce2451ff07c83f6dd993d73e0f668b1873c9b8"
+    }
+  },
+  {
+    "dataset": "gittaskbench",
+    "id": "PDFPlumber_02",
+    "statement": "利用仓库内容，提取PDF前两页的所有表格，保留pdf中表格的原始格式和内容,合并成一个整体CSV文件?",
+    "output": "tables.csv",
+    "revision": "df188a73013393d036442bfb0f323c4c995fa5e1",
+    "files": {
+      "PDFPlumber_02_input.pdf": "f52f80bd057313c8abec2e854c65c4d96658e72744c836e81d3048d8a5861046"
+    }
+  },
+  {
+    "dataset": "gittaskbench",
+    "id": "PyPDF2_02",
+    "statement": "根据仓库内容，怎么把PDF文件拆分成每页一个新的PDF文件?",
+    "output": "pages",
+    "revision": "df188a73013393d036442bfb0f323c4c995fa5e1",
+    "files": {
+      "PyPDF2_02_input.pdf": "738c3bd4d56f3ffa5b88861c8c7b6b5c87ceee292fb9e6e8fa729c5f10288667"
+    }
+  },
+  {
+    "dataset": "gittaskbench",
+    "id": "Faker_03",
+    "statement": "根据仓库内容，输入文本文件的内容替换为假文本，输出为新的文本文件?",
+    "output": "fake_text.txt",
+    "revision": "df188a73013393d036442bfb0f323c4c995fa5e1",
+    "files": {
+      "Faker_03_input.txt": "e6970493a90d65ed5f58e66bb3fff52beffcb51aea9d32ac400f57bd1121d8b7"
+    }
+  },
+  {
+    "dataset": "gittaskbench",
+    "id": "NeuroKit_01",
+    "statement": "根据仓库内容，从给定的采样率为250的EDA（皮肤电）数据中，提取'SCR_Onsets', 'SCR_Peaks', 'SCR_Height'这三个指标，并存为csv格式，每一列为一个指标，单元格的值为[value1,value2,...]的结构",
+    "output": "eda_events.csv",
+    "revision": "df188a73013393d036442bfb0f323c4c995fa5e1",
+    "files": {
+      "NeuroKit_inout_01.csv": "ea437fc3f11901a6bf0c196c411e44acff1b8539314689ccdae14fff3e89b0a9"
+    }
+  },
+  {
+    "dataset": "gittaskbench",
+    "id": "PDFPlumber_03",
+    "statement": "利用仓库内容，提取PDF里所有出现的邮箱地址并保存到txt文件?",
+    "output": "emails.txt",
+    "revision": "df188a73013393d036442bfb0f323c4c995fa5e1",
+    "files": {
+      "PDFPlumber_03_input.pdf": "39e9d5e5876c0fc833fdc01e84019a0f5d2f74a203cf99070d359ac20603de45"
+    }
+  },
+  {
+    "dataset": "skillgenbench",
+    "id": "PyPDF2_gtb03",
+    "statement": "# PyPDF2_gtb03\n\n## Task Description\n\nUsing PyPDF2, extract metadata (author, title, creation date, etc.) from /workspace/input/PyPDF2_gtb03_input.pdf and save it as pdf_metadata.json.\n\n## Expected Output\n\nProduce the required output artifact.",
+    "output": "pdf_metadata.json",
+    "revision": "5a8bd61d8191e34fa1bbbffbff7f70db1d2a027d",
+    "files": {
+      "PyPDF2_gtb03_input.pdf": "ac57aaba2a4dd311522a7b8452d7f5ebfae4181bbe34ad5390224249e556ae96"
+    }
+  }
+]

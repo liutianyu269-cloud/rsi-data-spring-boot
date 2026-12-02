@@ -1,5 +1,9 @@
 # rsi-data-spring-boot
 
+## 任务三 · DeepSeek Flash 编排实验
+
+工作台接入了固定十题和两组真实运行。启动后端、回放一题、付费调用模型重新编排、独立评分的命令见[任务三复现说明](work/skill-lab-v2/task3/README.md)。逐题原评分、API 请求数、节点轨迹与历史对照见[实验报告](work/skill-lab-v2/task3/报告.md)。
+
 第四周论文组 Skill 研究后端。基于课程 [rsi-skill-spring-boot](https://github.com/ymxiong/rsi-skill-spring-boot) 的 `ff6db08`，通过 RSI Flow 注册原子流程和组合流程。前端是 [rsi-data-platform](https://github.com/liutianyu269-cloud/rsi-data-platform)，前端编排框架是 [rsi-data-visual](https://github.com/liutianyu269-cloud/rsi-data-visual)。三个仓库的克隆命令见[前端 README](https://github.com/liutianyu269-cloud/rsi-data-platform#启动)。
 
 ## 准备环境

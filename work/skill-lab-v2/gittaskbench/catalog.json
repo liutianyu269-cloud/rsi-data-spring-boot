@@ -63,6 +63,33 @@
       "outputType": "UTF-8 CSV",
       "skillId": "faker-tabular-fixtures",
       "skillArgument": "Faker_01"
+    },
+    {
+      "id": "Faker_03",
+      "title": "替换为合成文本",
+      "inputRoot": "work/skill-lab-v2/gittaskbench/inputs/Faker_03",
+      "expectedOutput": "fake_text.txt",
+      "outputType": "UTF-8 文本",
+      "skillId": "gtb-faker-text",
+      "skillArgument": "Faker_03"
+    },
+    {
+      "id": "NeuroKit_01",
+      "title": "提取 EDA 的 SCR 起点、峰值位置与高度",
+      "inputRoot": "work/skill-lab-v2/gittaskbench/inputs/NeuroKit_01",
+      "expectedOutput": "eda_events.csv",
+      "outputType": "UTF-8 CSV",
+      "skillId": "gtb-neurokit-scr-events",
+      "skillArgument": "NeuroKit_01"
+    },
+    {
+      "id": "PDFPlumber_03",
+      "title": "提取 PDF 中的电子邮件地址",
+      "inputRoot": "work/skill-lab-v2/gittaskbench/inputs/PDFPlumber_03",
+      "expectedOutput": "emails.txt",
+      "outputType": "UTF-8 文本",
+      "skillId": "gtb-pdfplumber-emails",
+      "skillArgument": "PDFPlumber_03"
     }
   ],
   "skills": [
@@ -273,6 +300,96 @@
       "source": "课程工作流构件",
       "inputType": "UTF-8 CSV",
       "outputType": "UTF-8 CSV",
+      "script": "work/skill-lab-v2/skillgenbench/workflow-stages/validate_artifact.py",
+      "skillFile": "work/skill-lab-v2/skillgenbench/workflow-stages/validate/SKILL.md"
+    },
+    {
+      "id": "gtb-inspect-faker-03",
+      "title": "检查输入 · 替换为合成文本",
+      "description": "检查输入 · 替换为合成文本",
+      "source": "课程工作流构件",
+      "inputType": "UTF-8 文本",
+      "outputType": "UTF-8 文本",
+      "script": "work/skill-lab-v2/skillgenbench/workflow-stages/inspect_input.py",
+      "skillFile": "work/skill-lab-v2/skillgenbench/workflow-stages/inspect/SKILL.md"
+    },
+    {
+      "id": "gtb-faker-text",
+      "title": "替换为合成文本",
+      "description": "替换为合成文本",
+      "source": "https://github.com/joke2k/faker",
+      "inputType": "UTF-8 文本",
+      "outputType": "UTF-8 文本",
+      "script": "work/skill-lab-v2/gittaskbench/skills/faker-tabular-fixtures/scripts/generate.py",
+      "skillFile": "work/skill-lab-v2/gittaskbench/skills/faker-tabular-fixtures/SKILL.md"
+    },
+    {
+      "id": "gtb-verify-faker-03",
+      "title": "验收输出 · 替换为合成文本",
+      "description": "验收输出 · 替换为合成文本",
+      "source": "课程工作流构件",
+      "inputType": "UTF-8 文本",
+      "outputType": "UTF-8 文本",
+      "script": "work/skill-lab-v2/skillgenbench/workflow-stages/validate_artifact.py",
+      "skillFile": "work/skill-lab-v2/skillgenbench/workflow-stages/validate/SKILL.md"
+    },
+    {
+      "id": "gtb-inspect-neurokit-01",
+      "title": "检查输入 · 提取 EDA 的 SCR 起点、峰值位置与高度",
+      "description": "检查输入 · 提取 EDA 的 SCR 起点、峰值位置与高度",
+      "source": "课程工作流构件",
+      "inputType": "生理信号 CSV",
+      "outputType": "生理信号 CSV",
+      "script": "work/skill-lab-v2/skillgenbench/workflow-stages/inspect_input.py",
+      "skillFile": "work/skill-lab-v2/skillgenbench/workflow-stages/inspect/SKILL.md"
+    },
+    {
+      "id": "gtb-neurokit-scr-events",
+      "title": "提取 EDA 的 SCR 起点、峰值位置与高度",
+      "description": "提取 EDA 的 SCR 起点、峰值位置与高度",
+      "source": "https://github.com/neuropsychology/NeuroKit",
+      "inputType": "生理信号 CSV",
+      "outputType": "UTF-8 CSV",
+      "script": "work/skill-lab-v2/skillgenbench/skills/neurokit-signals/scripts/signals.py",
+      "skillFile": "work/skill-lab-v2/skillgenbench/skills/neurokit-signals/SKILL.md"
+    },
+    {
+      "id": "gtb-verify-neurokit-01",
+      "title": "验收输出 · 提取 EDA 的 SCR 起点、峰值位置与高度",
+      "description": "验收输出 · 提取 EDA 的 SCR 起点、峰值位置与高度",
+      "source": "课程工作流构件",
+      "inputType": "UTF-8 CSV",
+      "outputType": "UTF-8 CSV",
+      "script": "work/skill-lab-v2/skillgenbench/workflow-stages/validate_artifact.py",
+      "skillFile": "work/skill-lab-v2/skillgenbench/workflow-stages/validate/SKILL.md"
+    },
+    {
+      "id": "gtb-inspect-pdfplumber-03",
+      "title": "检查输入 · 提取 PDF 中的电子邮件地址",
+      "description": "检查输入 · 提取 PDF 中的电子邮件地址",
+      "source": "课程工作流构件",
+      "inputType": "PDF 文档",
+      "outputType": "PDF 文档",
+      "script": "work/skill-lab-v2/skillgenbench/workflow-stages/inspect_input.py",
+      "skillFile": "work/skill-lab-v2/skillgenbench/workflow-stages/inspect/SKILL.md"
+    },
+    {
+      "id": "gtb-pdfplumber-emails",
+      "title": "提取 PDF 中的电子邮件地址",
+      "description": "提取 PDF 中的电子邮件地址",
+      "source": "https://github.com/jsvine/pdfplumber",
+      "inputType": "PDF 文档",
+      "outputType": "UTF-8 文本",
+      "script": "work/skill-lab-v2/gittaskbench/skills/pdfplumber-extraction/scripts/extract.py",
+      "skillFile": "work/skill-lab-v2/gittaskbench/skills/pdfplumber-extraction/SKILL.md"
+    },
+    {
+      "id": "gtb-verify-pdfplumber-03",
+      "title": "验收输出 · 提取 PDF 中的电子邮件地址",
+      "description": "验收输出 · 提取 PDF 中的电子邮件地址",
+      "source": "课程工作流构件",
+      "inputType": "UTF-8 文本",
+      "outputType": "UTF-8 文本",
       "script": "work/skill-lab-v2/skillgenbench/workflow-stages/validate_artifact.py",
       "skillFile": "work/skill-lab-v2/skillgenbench/workflow-stages/validate/SKILL.md"
     }

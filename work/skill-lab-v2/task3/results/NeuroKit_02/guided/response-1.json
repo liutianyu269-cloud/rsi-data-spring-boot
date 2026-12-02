@@ -1,0 +1,28 @@
+{
+  "id": "9ed1844f-c906-41b2-945b-deada053e5fd",
+  "object": "chat.completion",
+  "created": 1796200427,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"nodes\":[{\"id\":\"node-identify-signal\",\"skillId\":\"identify-signal\",\"input\":{\"from\":\"case\",\"port\":\"fixtures\"}},{\"id\":\"node-neurokit-signals\",\"skillId\":\"gtb-neurokit-signals\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-identify-signal\",\"port\":\"artifact\"}},{\"id\":\"node-check-signal-csv\",\"skillId\":\"check-signal-csv\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-neurokit-signals\",\"port\":\"artifact\"}}],\"submitNode\":\"node-check-signal-csv\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4575,
+    "completion_tokens": 164,
+    "total_tokens": 4739,
+    "prompt_tokens_details": {
+      "cached_tokens": 3494
+    },
+    "prompt_cache_hit_tokens": 3494,
+    "prompt_cache_miss_tokens": 1080
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+}

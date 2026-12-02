@@ -1,0 +1,24 @@
+{
+  "caseId": "PDFPlumber_02",
+  "dataset": "gittaskbench",
+  "group": "guided",
+  "requests": 1,
+  "possibleRequests": 1,
+  "generated": true,
+  "registered": true,
+  "executed": true,
+  "submitted": true,
+  "score": 1,
+  "stop": "已交付",
+  "runId": "6c5cf9b8-8cc9-4bd6-ad1e-3a2d2a0d0f23",
+  "executionStatus": "passed",
+  "submitNode": "node-verify-tables",
+  "elapsedSeconds": 2.47,
+  "judge": {
+    "Process": true,
+    "Result": true,
+    "sha256": "b9810b529d4d5dce3abf5c1ab5628195e60221de6fe79cf23f16501ebf4edb8f",
+    "exitCode": 0
+  },
+  "grading": "有效评分"
+}

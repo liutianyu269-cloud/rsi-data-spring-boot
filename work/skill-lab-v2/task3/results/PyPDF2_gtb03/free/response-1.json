@@ -1,0 +1,28 @@
+{
+  "id": "200591cb-1844-4dec-996c-f6a3d73be024",
+  "object": "chat.completion",
+  "created": 1796200482,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"nodes\":[{\"id\":\"node-parse-pdf\",\"skillId\":\"parse-pdf\",\"input\":{\"from\":\"case\",\"port\":\"fixtures\"}},{\"id\":\"node-pdf-inspect\",\"skillId\":\"pdf-inspect\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-parse-pdf\",\"port\":\"artifact\"}},{\"id\":\"node-check-metadata\",\"skillId\":\"check-metadata-json\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-pdf-inspect\",\"port\":\"artifact\"}},{\"id\":\"node-verify-artifact\",\"skillId\":\"verify-expected-artifact\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-check-metadata\",\"port\":\"artifact\"}}],\"submitNode\":\"node-verify-artifact\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3636,
+    "completion_tokens": 196,
+    "total_tokens": 3832,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3636
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+}

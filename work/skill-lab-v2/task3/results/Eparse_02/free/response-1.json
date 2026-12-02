@@ -1,0 +1,28 @@
+{
+  "id": "139a5093-f1e3-49a3-896e-ff0cd3b48e66",
+  "object": "chat.completion",
+  "created": 1796200304,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"nodes\":[{\"id\":\"node-parse-workbook\",\"skillId\":\"parse-workbook\",\"input\":{\"from\":\"case\",\"port\":\"fixtures\"}},{\"id\":\"node-eparse\",\"skillId\":\"gtb-excel-eparse\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-parse-workbook\",\"port\":\"artifact\"}},{\"id\":\"node-check-jsonl\",\"skillId\":\"check-cell-jsonl\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-eparse\",\"port\":\"artifact\"}},{\"id\":\"node-verify\",\"skillId\":\"verify-expected-artifact\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-check-jsonl\",\"port\":\"artifact\"}}],\"submitNode\":\"node-verify\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3683,
+    "completion_tokens": 192,
+    "total_tokens": 3875,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3683
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+}

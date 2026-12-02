@@ -1,0 +1,3 @@
+{
+  "error": "节点 node-identify-signal 的输入类型 采样信号 CSV 与绑定端口 生理信号 CSV 不兼容"
+}

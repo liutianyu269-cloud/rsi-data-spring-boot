@@ -1,0 +1,28 @@
+{
+  "id": "446251a0-b55a-4831-a607-51d4c96024ac",
+  "object": "chat.completion",
+  "created": 1796200432,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"nodes\":[{\"id\":\"node-inspect\",\"skillId\":\"gtb-inspect-trafilatura-01\",\"input\":{\"from\":\"case\",\"port\":\"fixtures\"}},{\"id\":\"node-extract\",\"skillId\":\"gtb-web-article\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-inspect\",\"port\":\"artifact\"}},{\"id\":\"node-verify\",\"skillId\":\"gtb-verify-trafilatura-01\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-extract\",\"port\":\"artifact\"}}],\"submitNode\":\"node-verify\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3589,
+    "completion_tokens": 152,
+    "total_tokens": 3741,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3589
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+}

@@ -1,7 +1,7 @@
 """Fetch only the pinned public inputs for the course workbench."""
 
 import argparse
-from hashlib import sha1
+from hashlib import sha1, sha256
 import json
 from pathlib import Path
 import subprocess
@@ -51,11 +51,11 @@ def prepare_case(info, dataset, case_id, article_html, local_benchmarks):
 
     if case_id == "Trafilatura_01":
         snapshot = destination / "article.html"
-        if article_html is not None:
-            snapshot.write_bytes(article_html.read_bytes())
-        elif not snapshot.is_file():
-            url = (destination / "Trafilatura_01_input.txt").read_text(encoding="utf-8").strip()
-            snapshot.write_bytes(download(url))
+        source = article_html if article_html is not None else ROOT / "task3/article.html"
+        content = source.read_bytes()
+        if sha256(content).hexdigest() != "9e39c6b3bc89cb0fc03c7b2f5be14e08b422fd39425ddcd97cd5b433c268013e":
+            raise ValueError("Trafilatura_01 需要上周固定的 HTML 快照")
+        snapshot.write_bytes(content)
     print(f"{dataset}/{case_id}: ready")
 
 

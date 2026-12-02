@@ -1,0 +1,28 @@
+{
+  "id": "dd8f4706-255a-47dc-a01f-5baf9e041a1c",
+  "object": "chat.completion",
+  "created": 1796200479,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"nodes\": [\n    {\n      \"id\": \"node-inspect-pdf\",\n      \"skillId\": \"gtb-inspect-pdfplumber-03\",\n      \"input\": {\n        \"from\": \"case\",\n        \"port\": \"fixtures\"\n      }\n    },\n    {\n      \"id\": \"node-extract-emails\",\n      \"skillId\": \"gtb-pdfplumber-emails\",\n      \"input\": {\n        \"from\": \"node\",\n        \"nodeId\": \"node-inspect-pdf\",\n        \"port\": \"artifact\"\n      }\n    },\n    {\n      \"id\": \"node-verify-emails\",\n      \"skillId\": \"gtb-verify-pdfplumber-03\",\n      \"input\": {\n        \"from\": \"node\",\n        \"nodeId\": \"node-extract-emails\",\n        \"port\": \"artifact\"\n      }\n    }\n  ],\n  \"submitNode\": \"node-verify-emails\"\n}\n```"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4523,
+    "completion_tokens": 269,
+    "total_tokens": 4792,
+    "prompt_tokens_details": {
+      "cached_tokens": 3494
+    },
+    "prompt_cache_hit_tokens": 3494,
+    "prompt_cache_miss_tokens": 1028
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+}

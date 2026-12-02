@@ -1,0 +1,28 @@
+{
+  "id": "e1770376-c63e-44b3-ad17-7384b7e07f66",
+  "object": "chat.completion",
+  "created": 1796200444,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"nodes\":[{\"id\":\"node-1\",\"skillId\":\"gtb-inspect-pdf-pages\",\"input\":{\"from\":\"case\",\"port\":\"fixtures\"}},{\"id\":\"node-2\",\"skillId\":\"pypdf-page-operations\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-1\",\"port\":\"artifact\"}},{\"id\":\"node-3\",\"skillId\":\"gtb-verify-pypdf2-02\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-2\",\"port\":\"artifact\"}},{\"id\":\"node-4\",\"skillId\":\"verify-expected-artifact\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-3\",\"port\":\"artifact\"}}],\"submitNode\":\"node-4\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3787,
+    "completion_tokens": 195,
+    "total_tokens": 3982,
+    "prompt_tokens_details": {
+      "cached_tokens": 3494
+    },
+    "prompt_cache_hit_tokens": 3494,
+    "prompt_cache_miss_tokens": 293
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+}

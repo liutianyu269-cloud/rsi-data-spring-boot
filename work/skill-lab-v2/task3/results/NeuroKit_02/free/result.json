@@ -1,0 +1,24 @@
+{
+  "caseId": "NeuroKit_02",
+  "dataset": "gittaskbench",
+  "group": "free",
+  "requests": 1,
+  "possibleRequests": 1,
+  "generated": true,
+  "registered": true,
+  "executed": true,
+  "submitted": true,
+  "score": 1,
+  "stop": "已交付",
+  "runId": "7e6779f4-79d6-4814-8d53-b9ae589a242c",
+  "executionStatus": "passed",
+  "submitNode": "node-verify-expected",
+  "elapsedSeconds": 5.11,
+  "judge": {
+    "Process": true,
+    "Result": true,
+    "sha256": "506c6fb0992029c2ed4405367d209ee5d7ad783451d927600ec2a172b1438000",
+    "exitCode": 0
+  },
+  "grading": "有效评分"
+}

@@ -72,6 +72,27 @@
           "path": "queries/Trafilatura_01/input/Trafilatura_01_input.txt",
           "blob": "78f9a1ffa396507a8dbc672cb7edd7252c470153"
         }
+      ],
+      "Faker_03": [
+        {
+          "file": "Faker_03_input.txt",
+          "path": "queries/Faker_03/input/Faker_03_input.txt",
+          "blob": "155bc6f7cc2531ac1c0ecc5ccdcfcb6ba9925f83"
+        }
+      ],
+      "NeuroKit_01": [
+        {
+          "file": "NeuroKit_inout_01.csv",
+          "path": "queries/NeuroKit_01/input/NeuroKit_inout_01.csv",
+          "blob": "ac0c36981c1b269e7a3e781d3c7ef527b016f02b"
+        }
+      ],
+      "PDFPlumber_03": [
+        {
+          "file": "PDFPlumber_03_input.pdf",
+          "path": "queries/PDFPlumber_03/input/PDFPlumber_03_input.pdf",
+          "blob": "61b74e3c13747a30d12aa5afd0e258db42f28407"
+        }
       ]
     }
   }

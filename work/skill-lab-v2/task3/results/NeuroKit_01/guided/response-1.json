@@ -1,0 +1,28 @@
+{
+  "id": "b0425929-7911-4960-8976-d7b8cf91e70d",
+  "object": "chat.completion",
+  "created": 1796200470,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"nodes\":[{\"id\":\"node-inspect-eda\",\"skillId\":\"gtb-inspect-neurokit-01\",\"input\":{\"from\":\"case\",\"port\":\"fixtures\"}},{\"id\":\"node-identify-signal\",\"skillId\":\"identify-signal\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-inspect-eda\",\"port\":\"artifact\"}},{\"id\":\"node-scr-events\",\"skillId\":\"gtb-neurokit-scr-events\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-identify-signal\",\"port\":\"artifact\"}},{\"id\":\"node-verify-scr\",\"skillId\":\"gtb-verify-neurokit-01\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-scr-events\",\"port\":\"artifact\"}},{\"id\":\"node-check-csv\",\"skillId\":\"check-signal-csv\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-verify-scr\",\"port\":\"artifact\"}}],\"submitNode\":\"node-check-csv\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4581,
+    "completion_tokens": 268,
+    "total_tokens": 4849,
+    "prompt_tokens_details": {
+      "cached_tokens": 3494
+    },
+    "prompt_cache_hit_tokens": 3494,
+    "prompt_cache_miss_tokens": 1087
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+}
