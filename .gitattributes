@@ -5,3 +5,6 @@ work/skill-lab-v2/task3/article.html -text
 work/skill-lab-v2/task3/cases.json -text
 work/skill-lab-v2/task3/rules.json -text
 work/skill-lab-v2/task3/results/** -text
+work/skill-lab-v2/task3/retrieve.py -text
+work/skill-lab-v2/task3/retrieval/cases.json -text
+work/skill-lab-v2/task3/retrieval/results/** -text

@@ -1,0 +1,28 @@
+{
+  "id": "f432deed-6cb7-4c8b-b80f-40b12d3b19bc",
+  "object": "chat.completion",
+  "created": 1796304289,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"nodes\":[{\"id\":\"node-identify\",\"skillId\":\"identify-color-image\",\"input\":{\"from\":\"case\",\"port\":\"fixtures\"}},{\"id\":\"node-mask\",\"skillId\":\"pillow-images\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-identify\",\"port\":\"artifact\"}},{\"id\":\"node-check\",\"skillId\":\"check-png-mask\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-mask\",\"port\":\"artifact\"}},{\"id\":\"node-verify\",\"skillId\":\"verify-expected-artifact\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-check\",\"port\":\"artifact\"}}],\"submitNode\":\"node-verify\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4836,
+    "completion_tokens": 179,
+    "total_tokens": 5015,
+    "prompt_tokens_details": {
+      "cached_tokens": 3827
+    },
+    "prompt_cache_hit_tokens": 3827,
+    "prompt_cache_miss_tokens": 1009
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+}

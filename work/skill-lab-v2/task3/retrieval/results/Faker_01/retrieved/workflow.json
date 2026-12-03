@@ -1,0 +1,41 @@
+{
+  "dataset": "gittaskbench",
+  "caseId": "Faker_01",
+  "nodes": [
+    {
+      "id": "node-schema",
+      "skillId": "gtb-inspect-faker-schema",
+      "input": {
+        "from": "case",
+        "port": "fixtures"
+      }
+    },
+    {
+      "id": "node-generate",
+      "skillId": "faker-tabular-fixtures",
+      "input": {
+        "from": "node",
+        "nodeId": "node-schema",
+        "port": "artifact"
+      }
+    },
+    {
+      "id": "node-verify",
+      "skillId": "gtb-verify-faker-csv",
+      "input": {
+        "from": "node",
+        "nodeId": "node-generate",
+        "port": "artifact"
+      }
+    },
+    {
+      "id": "node-check",
+      "skillId": "verify-expected-artifact",
+      "input": {
+        "from": "node",
+        "nodeId": "node-verify",
+        "port": "artifact"
+      }
+    }
+  ]
+}

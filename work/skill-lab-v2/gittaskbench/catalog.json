@@ -90,6 +90,15 @@
       "outputType": "UTF-8 文本",
       "skillId": "gtb-pdfplumber-emails",
       "skillArgument": "PDFPlumber_03"
+    },
+    {
+      "id": "PyPDF2_01",
+      "title": "抽取整份 PDF 的文本",
+      "inputRoot": "work/skill-lab-v2/gittaskbench/inputs/PyPDF2_01",
+      "expectedOutput": "document.txt",
+      "outputType": "UTF-8 TXT",
+      "skillId": "pypdf-page-operations",
+      "skillArgument": "PyPDF2_01"
     }
   ],
   "skills": [
@@ -390,6 +399,16 @@
       "source": "课程工作流构件",
       "inputType": "UTF-8 文本",
       "outputType": "UTF-8 文本",
+      "script": "work/skill-lab-v2/skillgenbench/workflow-stages/validate_artifact.py",
+      "skillFile": "work/skill-lab-v2/skillgenbench/workflow-stages/validate/SKILL.md"
+    },
+    {
+      "id": "gtb-verify-pypdf2-01",
+      "title": "验收 PDF 文本",
+      "description": "验收 PDF 文本",
+      "source": "课程工作流构件",
+      "inputType": "UTF-8 TXT",
+      "outputType": "UTF-8 TXT",
       "script": "work/skill-lab-v2/skillgenbench/workflow-stages/validate_artifact.py",
       "skillFile": "work/skill-lab-v2/skillgenbench/workflow-stages/validate/SKILL.md"
     }

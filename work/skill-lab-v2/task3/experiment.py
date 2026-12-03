@@ -133,7 +133,7 @@ def trial(api, out, case, group, public, fixture_type, rules, token):
                generated=False,registered=False,executed=False,submitted=False,score=None,stop=None)
     data={"题面":case["statement"],"题号":case["id"],"公开输入文件":list(case["files"]),
           "场景输入类型":fixture_type,"预期文件或目录名":case["output"],"原子Skill":public}
-    if group=="guided":
+    if group in ("guided", "retrieved") and rules:
         data["人工经验"]=[{k:r[k] for k in ("id","condition","rule","dependency")} for r in rules]
     messages=[{"role":"system","content":SYSTEM},{"role":"user","content":json.dumps(data,ensure_ascii=False)}]
     known={s["id"] for s in public}

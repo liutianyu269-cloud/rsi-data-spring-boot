@@ -93,6 +93,13 @@
           "path": "queries/PDFPlumber_03/input/PDFPlumber_03_input.pdf",
           "blob": "61b74e3c13747a30d12aa5afd0e258db42f28407"
         }
+      ],
+      "PyPDF2_01": [
+        {
+          "file": "PyPDF2_01_input.pdf",
+          "path": "queries/PyPDF2_01/input/PyPDF2_01_input.pdf",
+          "blob": "ad7182fcef9b57b67585e7513499b43bca82cab6"
+        }
       ]
     }
   }

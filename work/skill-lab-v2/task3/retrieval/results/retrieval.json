@@ -1,0 +1,127 @@
+{
+  "caseListSha256": "d8436952a8d4372196f86515d2f6c06dc1cb5e966340e627462c7ac44fa12b5f",
+  "retrieverSha256": "8094ee35325a1cb3074f73f00dc375e9691b0c16235f2fee2b67ae667d6b1ca4",
+  "topK": 2,
+  "index": [
+    {
+      "id": "R1",
+      "condition": "逐单元格导出 JSON Lines",
+      "source": "GitTaskBench/platform/Eparse_02-workflow.json",
+      "inputType": "Excel 工作簿",
+      "outputSuffix": ".jsonl"
+    },
+    {
+      "id": "R2",
+      "condition": "Excel 工作簿导出 JSON",
+      "source": "GitTaskBench/platform/Eparse_03-workflow.json",
+      "inputType": "Excel 工作簿",
+      "outputSuffix": ".json"
+    },
+    {
+      "id": "R3",
+      "condition": "导出 ECG 的 R/P 峰位置",
+      "source": "GitTaskBench/platform/NeuroKit_02-workflow.json",
+      "inputType": "采样信号 CSV",
+      "outputSuffix": ".csv"
+    },
+    {
+      "id": "R4",
+      "condition": "提取网页文章正文",
+      "source": "GitTaskBench/platform/Trafilatura_01-workflow.json",
+      "inputType": "公开 HTML 快照及 URL",
+      "outputSuffix": ".txt"
+    },
+    {
+      "id": "R5",
+      "condition": "提取 PDF 前两页表格",
+      "source": "GitTaskBench/platform/PDFPlumber_02-workflow.json",
+      "inputType": "PDF 文档",
+      "outputSuffix": ".csv"
+    },
+    {
+      "id": "R6",
+      "condition": "将 PDF 拆成独立单页文件",
+      "source": "GitTaskBench/platform/PyPDF2_02-workflow.json",
+      "inputType": "PDF",
+      "outputSuffix": ""
+    },
+    {
+      "id": "R7",
+      "condition": "替换为合成文本",
+      "source": "GitTaskBench/platform/Faker_03-workflow.json",
+      "inputType": "UTF-8 文本",
+      "outputSuffix": ".txt"
+    },
+    {
+      "id": "R8",
+      "condition": "提取 EDA 的 SCR 起点、峰值位置与高度",
+      "source": "GitTaskBench/platform/NeuroKit_01-workflow.json",
+      "inputType": "生理信号 CSV",
+      "outputSuffix": ".csv"
+    },
+    {
+      "id": "R9",
+      "condition": "提取 PDF 中的电子邮件地址",
+      "source": "GitTaskBench/platform/PDFPlumber_03-workflow.json",
+      "inputType": "PDF 文档",
+      "outputSuffix": ".txt"
+    },
+    {
+      "id": "R10",
+      "condition": "导出 PDF 文档元数据",
+      "source": "SkillGenBench/platform/PyPDF2_gtb03-workflow.json",
+      "inputType": "PDF 文档",
+      "outputSuffix": ".json"
+    }
+  ],
+  "decisions": {
+    "PyPDF2_01": {
+      "inputType": "PDF",
+      "outputSuffix": ".txt",
+      "candidates": [
+        {
+          "id": "R6",
+          "matchedTerms": [
+            "pdf",
+            "文件"
+          ],
+          "matchingOutputFormat": false,
+          "score": 2
+        }
+      ],
+      "selected": [
+        "R6"
+      ],
+      "fallback": null,
+      "groupOrder": [
+        "free",
+        "guided",
+        "retrieved"
+      ]
+    },
+    "Faker_01": {
+      "inputType": "题目指定的行数与列映射，无文件输入",
+      "outputSuffix": ".csv",
+      "candidates": [],
+      "selected": [],
+      "fallback": "场景输入端口没有兼容的历史规则",
+      "groupOrder": [
+        "guided",
+        "retrieved",
+        "free"
+      ]
+    },
+    "Pillow_gen01": {
+      "inputType": "JPEG / PNG",
+      "outputSuffix": ".png",
+      "candidates": [],
+      "selected": [],
+      "fallback": "场景输入端口没有兼容的历史规则",
+      "groupOrder": [
+        "retrieved",
+        "free",
+        "guided"
+      ]
+    }
+  }
+}

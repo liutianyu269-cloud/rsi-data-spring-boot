@@ -1,0 +1,136 @@
+{
+  "id": "14d6f1be-4d5e-461a-90dc-45242ac8b47d",
+  "flowId": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/Faker_01",
+  "status": "passed",
+  "directory": "work/skill-lab-v2/platform/runs/14d6f1be-4d5e-461a-90dc-45242ac8b47d",
+  "workflow": {
+    "dataset": "gittaskbench",
+    "caseId": "Faker_01",
+    "nodes": [
+      {
+        "id": "node-schema",
+        "skillId": "gtb-inspect-faker-schema",
+        "input": {
+          "from": "case",
+          "nodeId": null,
+          "port": "fixtures"
+        }
+      },
+      {
+        "id": "node-generate",
+        "skillId": "faker-tabular-fixtures",
+        "input": {
+          "from": "node",
+          "nodeId": "node-schema",
+          "port": "artifact"
+        }
+      },
+      {
+        "id": "node-verify",
+        "skillId": "gtb-verify-faker-csv",
+        "input": {
+          "from": "node",
+          "nodeId": "node-generate",
+          "port": "artifact"
+        }
+      },
+      {
+        "id": "node-check",
+        "skillId": "verify-expected-artifact",
+        "input": {
+          "from": "node",
+          "nodeId": "node-verify",
+          "port": "artifact"
+        }
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node-schema",
+      "skillId": "gtb-inspect-faker-schema",
+      "status": "passed",
+      "elapsedMs": 233,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-inspect-faker-schema",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/gittaskbench/inputs/Faker_01",
+      "outputType": "题目指定的行数与列映射，无文件输入",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/14d6f1be-4d5e-461a-90dc-45242ac8b47d/node-schema/output",
+      "artifacts": [
+        {
+          "path": "input-inspection.json",
+          "bytes": 65,
+          "sha256": "8340abb41df4c4887074921155b1a2eb8e07ad9b9a33d8d369ee7890c02b34e9"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-generate",
+      "skillId": "faker-tabular-fixtures",
+      "status": "passed",
+      "elapsedMs": 476,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/faker-tabular-fixtures",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/14d6f1be-4d5e-461a-90dc-45242ac8b47d/node-schema/output",
+      "outputType": "UTF-8 CSV",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/14d6f1be-4d5e-461a-90dc-45242ac8b47d/node-generate/output",
+      "artifacts": [
+        {
+          "path": "users.csv",
+          "bytes": 3504,
+          "sha256": "805a9dcfe5d3c75cd4f94b826e29e1090797382f2e7d0559791ab32170a9eef0"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-verify",
+      "skillId": "gtb-verify-faker-csv",
+      "status": "passed",
+      "elapsedMs": 267,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-verify-faker-csv",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/14d6f1be-4d5e-461a-90dc-45242ac8b47d/node-generate/output",
+      "outputType": "UTF-8 CSV",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/14d6f1be-4d5e-461a-90dc-45242ac8b47d/node-verify/output",
+      "artifacts": [
+        {
+          "path": "artifact-validation.json",
+          "bytes": 65,
+          "sha256": "8340abb41df4c4887074921155b1a2eb8e07ad9b9a33d8d369ee7890c02b34e9"
+        },
+        {
+          "path": "users.csv",
+          "bytes": 3504,
+          "sha256": "805a9dcfe5d3c75cd4f94b826e29e1090797382f2e7d0559791ab32170a9eef0"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-check",
+      "skillId": "verify-expected-artifact",
+      "status": "passed",
+      "elapsedMs": 4,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/verify-expected-artifact",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/14d6f1be-4d5e-461a-90dc-45242ac8b47d/node-verify/output",
+      "outputType": "UTF-8 CSV",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/14d6f1be-4d5e-461a-90dc-45242ac8b47d/node-verify/output",
+      "artifacts": [
+        {
+          "path": "artifact-validation.json",
+          "bytes": 65,
+          "sha256": "8340abb41df4c4887074921155b1a2eb8e07ad9b9a33d8d369ee7890c02b34e9"
+        },
+        {
+          "path": "users.csv",
+          "bytes": 3504,
+          "sha256": "805a9dcfe5d3c75cd4f94b826e29e1090797382f2e7d0559791ab32170a9eef0"
+        }
+      ],
+      "error": null
+    }
+  ]
+}

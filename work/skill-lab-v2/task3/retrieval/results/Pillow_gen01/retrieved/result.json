@@ -1,0 +1,24 @@
+{
+  "caseId": "Pillow_gen01",
+  "dataset": "skillgenbench",
+  "group": "retrieved",
+  "requests": 1,
+  "possibleRequests": 1,
+  "generated": true,
+  "registered": true,
+  "executed": true,
+  "submitted": true,
+  "score": 1,
+  "stop": "已交付",
+  "runId": "926c3609-9172-4b80-ad1a-1ddadeb239aa",
+  "executionStatus": "passed",
+  "submitNode": "node-verify",
+  "elapsedSeconds": 2.66,
+  "grading": "有效评分",
+  "judge": {
+    "Process": true,
+    "Result": true,
+    "sha256": "3a9e6c03d4a844d9c5265a274d0cb34798d2dd1206c389260bc62953c2b5f19b",
+    "exitCode": 0
+  }
+}

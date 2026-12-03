@@ -1,0 +1,46 @@
+{
+  "selected": [
+    "Eparse_02",
+    "Eparse_03",
+    "NeuroKit_02",
+    "Trafilatura_01",
+    "PDFPlumber_02",
+    "PyPDF2_02",
+    "Faker_03",
+    "NeuroKit_01",
+    "PDFPlumber_03",
+    "PyPDF2_gtb03"
+  ],
+  "scorePairs": 10,
+  "modelRequests": 0,
+  "replayRunId": "996a0d10-43e5-4d6d-aad7-7fd249b50e65",
+  "nodes": [
+    {
+      "id": "node-parse-workbook",
+      "skillId": "parse-workbook",
+      "status": "passed"
+    },
+    {
+      "id": "node-gtb-excel-eparse",
+      "skillId": "gtb-excel-eparse",
+      "status": "passed"
+    },
+    {
+      "id": "node-check-cell-jsonl",
+      "skillId": "check-cell-jsonl",
+      "status": "passed"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "artifact-validation.json",
+      "bytes": 24,
+      "sha256": "62bf394a90114bae767135497b39b997b770393b502034254acbc4bbd368af57"
+    },
+    {
+      "path": "eparse_cells.jsonl",
+      "bytes": 12023,
+      "sha256": "d159008f4c107ef86502194b8907b6743c59dfac97a3705c91a1377c3258a01f"
+    }
+  ]
+}

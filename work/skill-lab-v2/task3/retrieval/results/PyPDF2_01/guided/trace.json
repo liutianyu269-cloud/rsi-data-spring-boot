@@ -1,0 +1,108 @@
+{
+  "id": "df520eb2-91dc-4df5-b487-00fa73527610",
+  "flowId": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/PyPDF2_01",
+  "status": "passed",
+  "directory": "work/skill-lab-v2/platform/runs/df520eb2-91dc-4df5-b487-00fa73527610",
+  "workflow": {
+    "dataset": "gittaskbench",
+    "caseId": "PyPDF2_01",
+    "nodes": [
+      {
+        "id": "node-gtb-inspect-pdf-pages",
+        "skillId": "gtb-inspect-pdf-pages",
+        "input": {
+          "from": "case",
+          "nodeId": null,
+          "port": "fixtures"
+        }
+      },
+      {
+        "id": "node-pypdf-page-operations",
+        "skillId": "pypdf-page-operations",
+        "input": {
+          "from": "node",
+          "nodeId": "node-gtb-inspect-pdf-pages",
+          "port": "artifact"
+        }
+      },
+      {
+        "id": "node-verify-pypdf2-01",
+        "skillId": "gtb-verify-pypdf2-01",
+        "input": {
+          "from": "node",
+          "nodeId": "node-pypdf-page-operations",
+          "port": "artifact"
+        }
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node-gtb-inspect-pdf-pages",
+      "skillId": "gtb-inspect-pdf-pages",
+      "status": "passed",
+      "elapsedMs": 515,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-inspect-pdf-pages",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/gittaskbench/inputs/PyPDF2_01",
+      "outputType": "PDF",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/df520eb2-91dc-4df5-b487-00fa73527610/node-gtb-inspect-pdf-pages/output",
+      "artifacts": [
+        {
+          "path": "input-inspection.json",
+          "bytes": 231,
+          "sha256": "563d9f45beceae8779e6c51c499c0fb81bbfca9056b703400bbb2cb79646d0aa"
+        },
+        {
+          "path": "PyPDF2_01_input.pdf",
+          "bytes": 30255,
+          "sha256": "901409e8e3d504a07ca1793e0b05d4b58e333760026dc1996d27edee9365a513"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-pypdf-page-operations",
+      "skillId": "pypdf-page-operations",
+      "status": "passed",
+      "elapsedMs": 538,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/pypdf-page-operations",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/df520eb2-91dc-4df5-b487-00fa73527610/node-gtb-inspect-pdf-pages/output",
+      "outputType": "UTF-8 TXT",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/df520eb2-91dc-4df5-b487-00fa73527610/node-pypdf-page-operations/output",
+      "artifacts": [
+        {
+          "path": "document.txt",
+          "bytes": 7023,
+          "sha256": "5d06fb1557d8d562cb7f39124806834aafeaf3b41e0d45fbb10c6757d144024e"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-verify-pypdf2-01",
+      "skillId": "gtb-verify-pypdf2-01",
+      "status": "passed",
+      "elapsedMs": 296,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-verify-pypdf2-01",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/df520eb2-91dc-4df5-b487-00fa73527610/node-pypdf-page-operations/output",
+      "outputType": "UTF-8 TXT",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/df520eb2-91dc-4df5-b487-00fa73527610/node-verify-pypdf2-01/output",
+      "artifacts": [
+        {
+          "path": "artifact-validation.json",
+          "bytes": 29,
+          "sha256": "2f1dfa96507ef2738214580451051495bb3987f57306455e77d0dd69ea2e1c56"
+        },
+        {
+          "path": "document.txt",
+          "bytes": 7023,
+          "sha256": "5d06fb1557d8d562cb7f39124806834aafeaf3b41e0d45fbb10c6757d144024e"
+        }
+      ],
+      "error": null
+    }
+  ]
+}

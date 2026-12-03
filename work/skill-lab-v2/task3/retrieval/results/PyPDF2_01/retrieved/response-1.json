@@ -1,0 +1,28 @@
+{
+  "id": "50c01aa2-81c9-4578-b1a5-63d05c8db3b7",
+  "object": "chat.completion",
+  "created": 1796304274,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"nodes\":[{\"id\":\"node-parse-pdf\",\"skillId\":\"parse-pdf\",\"input\":{\"from\":\"case\",\"port\":\"fixtures\"}},{\"id\":\"node-pypdf-page-operations\",\"skillId\":\"pypdf-page-operations\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-parse-pdf\",\"port\":\"artifact\"}},{\"id\":\"node-verify-pypdf2-01\",\"skillId\":\"gtb-verify-pypdf2-01\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-pypdf-page-operations\",\"port\":\"artifact\"}},{\"id\":\"node-verify-expected-artifact\",\"skillId\":\"verify-expected-artifact\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-verify-pypdf2-01\",\"port\":\"artifact\"}}],\"submitNode\":\"node-verify-expected-artifact\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3730,
+    "completion_tokens": 230,
+    "total_tokens": 3960,
+    "prompt_tokens_details": {
+      "cached_tokens": 3494
+    },
+    "prompt_cache_hit_tokens": 3494,
+    "prompt_cache_miss_tokens": 235
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+}

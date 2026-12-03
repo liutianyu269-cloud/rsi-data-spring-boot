@@ -1,0 +1,28 @@
+{
+  "id": "fca0b364-f11f-48a3-b4bc-3d802c9fb656",
+  "object": "chat.completion",
+  "created": 1796304256,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"nodes\":[{\"id\":\"node-pypdf-page-operations\",\"skillId\":\"pypdf-page-operations\",\"input\":{\"from\":\"case\",\"port\":\"fixtures\"}},{\"id\":\"node-verify-pypdf2-01\",\"skillId\":\"gtb-verify-pypdf2-01\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-pypdf-page-operations\",\"port\":\"artifact\"}},{\"id\":\"node-verify-expected-artifact\",\"skillId\":\"verify-expected-artifact\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-verify-pypdf2-01\",\"port\":\"artifact\"}}],\"submitNode\":\"node-verify-expected-artifact\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3904,
+    "completion_tokens": 183,
+    "total_tokens": 4087,
+    "prompt_tokens_details": {
+      "cached_tokens": 3661
+    },
+    "prompt_cache_hit_tokens": 3661,
+    "prompt_cache_miss_tokens": 243
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+}

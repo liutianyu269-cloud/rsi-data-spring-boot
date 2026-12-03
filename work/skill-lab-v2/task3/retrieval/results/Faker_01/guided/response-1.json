@@ -1,0 +1,28 @@
+{
+  "id": "85580437-6202-4d63-8919-d44af0bb02fe",
+  "object": "chat.completion",
+  "created": 1796304278,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"nodes\":[{\"id\":\"node-inspect-schema\",\"skillId\":\"gtb-inspect-faker-schema\",\"input\":{\"from\":\"case\",\"port\":\"fixtures\"}},{\"id\":\"node-faker-tabular\",\"skillId\":\"faker-tabular-fixtures\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-inspect-schema\",\"port\":\"artifact\"}},{\"id\":\"node-verify-csv\",\"skillId\":\"gtb-verify-faker-csv\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-faker-tabular\",\"port\":\"artifact\"}}],\"submitNode\":\"node-verify-csv\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4599,
+    "completion_tokens": 168,
+    "total_tokens": 4767,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4599
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+}

@@ -1,0 +1,41 @@
+{
+  "dataset": "skillgenbench",
+  "caseId": "Pillow_gen01",
+  "nodes": [
+    {
+      "id": "node-identify",
+      "skillId": "identify-color-image",
+      "input": {
+        "from": "case",
+        "port": "fixtures"
+      }
+    },
+    {
+      "id": "node-pillow",
+      "skillId": "pillow-images",
+      "input": {
+        "from": "node",
+        "nodeId": "node-identify",
+        "port": "artifact"
+      }
+    },
+    {
+      "id": "node-check",
+      "skillId": "check-png-mask",
+      "input": {
+        "from": "node",
+        "nodeId": "node-pillow",
+        "port": "artifact"
+      }
+    },
+    {
+      "id": "node-verify",
+      "skillId": "verify-expected-artifact",
+      "input": {
+        "from": "node",
+        "nodeId": "node-check",
+        "port": "artifact"
+      }
+    }
+  ]
+}

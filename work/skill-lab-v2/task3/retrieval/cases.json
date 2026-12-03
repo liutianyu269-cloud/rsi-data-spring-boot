@@ -1,0 +1,30 @@
+[
+  {
+    "id": "PyPDF2_01",
+    "dataset": "gittaskbench",
+    "statement": "根据仓库内容，怎么提取整个PDF的文本并保存到txt文件?",
+    "output": "document.txt",
+    "revision": "df188a73013393d036442bfb0f323c4c995fa5e1",
+    "files": {
+      "PyPDF2_01_input.pdf": "901409e8e3d504a07ca1793e0b05d4b58e333760026dc1996d27edee9365a513"
+    }
+  },
+  {
+    "id": "Faker_01",
+    "dataset": "gittaskbench",
+    "statement": "根据仓库内容，怎么生成100条假用户数据并保存为CSV文件，列名为Username, Email?",
+    "output": "users.csv",
+    "revision": "df188a73013393d036442bfb0f323c4c995fa5e1",
+    "files": {}
+  },
+  {
+    "id": "Pillow_gen01",
+    "dataset": "skillgenbench",
+    "statement": "# Pillow_gen01\n\n## Task Description\n\nUsing the Pillow library, generate a binary segmentation mask from Pillow_gen01_input.jpg that selects all pixels whose HSV values fall within the range: Hue between 20 and 40 degrees, Saturation between 0.3 and 1.0, and Value between 0.4 and 1.0. Save the result as a single-channel PNG where selected pixels are white (255) and all other pixels are black (0). The output mask must have the same width and height as the input image and must be saved in mode 'L' format with no intermediate grayscale values.\n\n## Expected Output\n\nA single-channel PNG file in mode 'L' format with dimensions 1200×837 pixels, containing only binary values (0 for pixels outside the HSV range, 255 for pixels inside the range). The mask identifies regions in the input photo that fall within the specified yellow-orange color range in HSV space.",
+    "output": "color_mask.png",
+    "revision": "5a8bd61d8191e34fa1bbbffbff7f70db1d2a027d",
+    "files": {
+      "Pillow_gen01_input.jpg": "9e85d58741e2082c8012e157869ead58077d5f735ee7dc81d0d5cb4ba84ea5f9"
+    }
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "dataset": "gittaskbench",
+  "caseId": "PyPDF2_01",
+  "nodes": [
+    {
+      "id": "node-gtb-inspect-pdf-pages",
+      "skillId": "gtb-inspect-pdf-pages",
+      "input": {
+        "from": "case",
+        "port": "fixtures"
+      }
+    },
+    {
+      "id": "node-pypdf-page-operations",
+      "skillId": "pypdf-page-operations",
+      "input": {
+        "from": "node",
+        "nodeId": "node-gtb-inspect-pdf-pages",
+        "port": "artifact"
+      }
+    },
+    {
+      "id": "node-verify-pypdf2-01",
+      "skillId": "gtb-verify-pypdf2-01",
+      "input": {
+        "from": "node",
+        "nodeId": "node-pypdf-page-operations",
+        "port": "artifact"
+      }
+    }
+  ]
+}

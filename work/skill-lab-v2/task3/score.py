@@ -11,13 +11,17 @@ from experiment import HERE, read, write
 def native_grader(case, frozen, sgb, gtb):
     cid=case["id"]
     if case["dataset"]=="skillgenbench":
+        if cid == "Pillow_gen01":
+            return sgb/"skill_evaluation/code_repo/pillow"/cid/"tests/test_outputs.py", None
         task=sgb/"skill_evaluation/code_repo/pypdf2"/cid
         return task/"tests/test_script.py", task/"context/groundtruth/PyPDF2_03/gt.json"
     if gtb:
         references={"Eparse_02":"gt.txt","Eparse_03":"gt.json","NeuroKit_02":"gt.csv",
                     "Trafilatura_01":"gt.txt","PDFPlumber_02":"gt.csv","PyPDF2_02":"gt",
                     "Faker_03":"gt.txt","NeuroKit_01":"gt.csv","PDFPlumber_03":"gt.txt"}
-        return gtb/"test_scripts"/cid/"test_script.py", gtb/"groundtruth"/cid/references[cid]
+        references["PyPDF2_01"] = "gt.txt"
+        reference = gtb/"groundtruth"/cid/references[cid] if cid != "Faker_01" else None
+        return gtb/"test_scripts"/cid/"test_script.py", reference
     for root in frozen:
         entry=next((t for t in read(root/"index.json")["tasks"] if t["id"]==cid),None)
         if entry:
@@ -43,7 +47,10 @@ def grade(case, folder, private, frozen, sgb, python, gtb):
                 if reference: args+=["--groundtruth",str(reference)]
                 with (private/"grader.log").open("wb") as log:
                     run=subprocess.run(args,cwd=temp,stdout=log,stderr=subprocess.STDOUT,timeout=120)
-                if run.returncode or not record.is_file(): raise RuntimeError("原评分进程退出 "+str(run.returncode))
+                if run.returncode:
+                    raise RuntimeError("原评分进程退出 "+str(run.returncode))
+                if not record.is_file():
+                    raise RuntimeError("原评分器未生成结果文件，检查 grader.log")
                 rows=[json.loads(l) for l in record.read_text(encoding="utf-8-sig").splitlines() if l.strip()]
                 if len(rows)!=1 or not all(type(rows[0].get(k)) is bool for k in ("Process","Result")): raise ValueError("原评分输出无效")
                 native.write_bytes(record.read_bytes())
@@ -51,6 +58,7 @@ def grade(case, folder, private, frozen, sgb, python, gtb):
             state["judge"]={"Process":process,"Result":success,"sha256":hashlib.sha256(script.read_bytes()).hexdigest(),"exitCode":run.returncode}
             if not process: raise RuntimeError("原评分器返回 Process=false，须核对隔离端日志")
             state.update(score=int(success),grading="有效评分")
+            state.pop("gradingError", None)
         except (OSError,ValueError,RuntimeError,subprocess.TimeoutExpired) as error:
             state.update(score=None,grading="评分故障",gradingError=str(error))
     write(folder/"result.json",state)
@@ -66,14 +74,16 @@ def main():
     parser.add_argument("--sgb",type=Path,required=True)
     parser.add_argument("--python",type=Path,default=Path(sys.executable))
     parser.add_argument("--case",action="append")
+    parser.add_argument("--case-list",type=Path,default=HERE/"cases.json")
+    parser.add_argument("--group",action="append",choices=("free","guided","retrieved"))
     args=parser.parse_args()
-    for case in read(HERE/"cases.json"):
+    for case in read(args.case_list):
         if args.case and case["id"] not in args.case: continue
-        for group in ("free","guided"):
+        for group in args.group or ("free","guided"):
             folder=(args.out/case["id"]/group).resolve()
             if (folder/"result.json").is_file():
                 grade(case,folder,(args.private/case["id"]/group).resolve(),[p.resolve() for p in args.frozen or []],
-                      args.sgb.resolve(),args.python.resolve(),args.gtb.resolve() if args.gtb else None)
+                      args.sgb.resolve(),args.python.absolute(),args.gtb.resolve() if args.gtb else None)
 
 if __name__=="__main__":
     main()
