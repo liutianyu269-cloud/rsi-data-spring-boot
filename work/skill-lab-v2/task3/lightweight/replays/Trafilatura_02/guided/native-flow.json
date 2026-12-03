@@ -1,0 +1,224 @@
+{
+  "id": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/Trafilatura_02",
+  "name": "Trafilatura_02",
+  "type": "flow",
+  "title": "网页快照转 Markdown",
+  "description": null,
+  "params": [],
+  "results": [
+    {
+      "name": "result",
+      "title": null,
+      "description": null,
+      "type": "String",
+      "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/Trafilatura_02",
+      "parse": null,
+      "notnull": true,
+      "defaultValue": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "prepare-workflow",
+      "type": "event",
+      "title": null,
+      "async": null,
+      "method": null,
+      "reference": "LIUTIANYU_V2_BEGIN_WORKFLOW",
+      "params": [
+        {
+          "name": "workflowId",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/Trafilatura_02/bind/prepare-workflow",
+          "notnull": false,
+          "defaultValue": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/Trafilatura_02"
+        }
+      ],
+      "results": [],
+      "schedule": null,
+      "content": null,
+      "contentImports": null
+    },
+    {
+      "id": "node-inspect",
+      "type": "flow",
+      "title": null,
+      "async": null,
+      "method": null,
+      "reference": "@com.horsecoder.skilllab.liutianyu/v2/gtb-inspect-trafilatura-01",
+      "params": [
+        {
+          "name": "payload",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/Trafilatura_02/bind/node-inspect",
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/Trafilatura_02",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        },
+        {
+          "name": "proceed",
+          "title": null,
+          "description": null,
+          "type": "Boolean",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/Trafilatura_02",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "schedule": null,
+      "content": null,
+      "contentImports": null
+    },
+    {
+      "id": "node-article",
+      "type": "flow",
+      "title": null,
+      "async": null,
+      "method": null,
+      "reference": "@com.horsecoder.skilllab.liutianyu/v2/gtb-web-markdown",
+      "params": [
+        {
+          "name": "payload",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/Trafilatura_02/bind/node-article",
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/Trafilatura_02",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        },
+        {
+          "name": "proceed",
+          "title": null,
+          "description": null,
+          "type": "Boolean",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/Trafilatura_02",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "schedule": null,
+      "content": null,
+      "contentImports": null
+    },
+    {
+      "id": "node-verify",
+      "type": "flow",
+      "title": null,
+      "async": null,
+      "method": null,
+      "reference": "@com.horsecoder.skilllab.liutianyu/v2/verify-expected-artifact",
+      "params": [
+        {
+          "name": "payload",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/Trafilatura_02/bind/node-verify",
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/Trafilatura_02",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        },
+        {
+          "name": "proceed",
+          "title": null,
+          "description": null,
+          "type": "Boolean",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/Trafilatura_02",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "schedule": null,
+      "content": null,
+      "contentImports": null
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "prepare-workflow",
+      "condition": "true",
+      "scope": null
+    },
+    {
+      "source": "prepare-workflow",
+      "target": "node-inspect",
+      "condition": "true",
+      "scope": null
+    },
+    {
+      "source": "node-inspect",
+      "target": "node-article",
+      "condition": "proceed == true",
+      "scope": null
+    },
+    {
+      "source": "node-inspect",
+      "target": "end",
+      "condition": "default",
+      "scope": null
+    },
+    {
+      "source": "node-article",
+      "target": "node-verify",
+      "condition": "proceed == true",
+      "scope": null
+    },
+    {
+      "source": "node-article",
+      "target": "end",
+      "condition": "default",
+      "scope": null
+    },
+    {
+      "source": "node-verify",
+      "target": "end",
+      "condition": "true",
+      "scope": null
+    }
+  ],
+  "strategies": [],
+  "models": [],
+  "schedule": null
+}

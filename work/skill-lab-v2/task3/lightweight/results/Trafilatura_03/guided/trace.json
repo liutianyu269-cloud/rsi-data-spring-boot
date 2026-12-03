@@ -1,0 +1,102 @@
+{
+  "id": "7a375778-85eb-498c-acc5-5cd2f4014bd8",
+  "flowId": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/Trafilatura_03",
+  "status": "failed",
+  "directory": "work/skill-lab-v2/platform/runs/7a375778-85eb-498c-acc5-5cd2f4014bd8",
+  "workflow": {
+    "dataset": "gittaskbench",
+    "caseId": "Trafilatura_03",
+    "nodes": [
+      {
+        "id": "node-inspect",
+        "skillId": "gtb-inspect-trafilatura-01",
+        "input": {
+          "from": "case",
+          "nodeId": null,
+          "port": "fixtures"
+        }
+      },
+      {
+        "id": "node-metadata",
+        "skillId": "gtb-web-metadata",
+        "input": {
+          "from": "node",
+          "nodeId": "node-inspect",
+          "port": "artifact"
+        }
+      },
+      {
+        "id": "node-verify",
+        "skillId": "gtb-verify-trafilatura-01",
+        "input": {
+          "from": "node",
+          "nodeId": "node-metadata",
+          "port": "artifact"
+        }
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node-inspect",
+      "skillId": "gtb-inspect-trafilatura-01",
+      "status": "passed",
+      "elapsedMs": 402,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-inspect-trafilatura-01",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/gittaskbench/inputs/Trafilatura_03",
+      "outputType": "公开 HTML 快照及 URL",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/7a375778-85eb-498c-acc5-5cd2f4014bd8/node-inspect/output",
+      "artifacts": [
+        {
+          "path": "article.html",
+          "bytes": 154865,
+          "sha256": "5d513906cbe66e712351d9c9dabca0775ece09fb9c15a27feefc14e80a1c5756"
+        },
+        {
+          "path": "input-inspection.json",
+          "bytes": 26,
+          "sha256": "2632311f2ac336be809eaada24bed2661c794e080988daf0a4b11369785aaac3"
+        },
+        {
+          "path": "Trafilatura_03_input.txt",
+          "bytes": 47,
+          "sha256": "e0cc95ff881a8125ab4b3d73e6dff078a4c1190ebe0844b7d9c733d38318e4d0"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-metadata",
+      "skillId": "gtb-web-metadata",
+      "status": "passed",
+      "elapsedMs": 909,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-web-metadata",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/7a375778-85eb-498c-acc5-5cd2f4014bd8/node-inspect/output",
+      "outputType": "UTF-8 文本",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/7a375778-85eb-498c-acc5-5cd2f4014bd8/node-metadata/output",
+      "artifacts": [
+        {
+          "path": "metadata.txt",
+          "bytes": 135,
+          "sha256": "6ae25fdd9ee14e437e8506433b546bffc1f1a52c246814a1f193aa8832920fbb"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-verify",
+      "skillId": "gtb-verify-trafilatura-01",
+      "status": "failed",
+      "elapsedMs": 209,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-verify-trafilatura-01",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/7a375778-85eb-498c-acc5-5cd2f4014bd8/node-metadata/output",
+      "outputType": "UTF-8 文本",
+      "outputDirectory": null,
+      "artifacts": [],
+      "error": "Skill 进程退出，状态 2\nw\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\rN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\r\u0000\n\u0000usage: validate_artifact.py [-h] [--source SOURCE]\n                            {Eparse_gtb01,Eparse_gtb02,MoviePy_gen01,NeuroKit_gtb01,NeuroKit_gtb02,NeuroKit_gtb03,Pillow_gen01,PyPDF2_gtb03,PyPDF2_03,ScikitImage_gen05,ScikitImage_gen06,Eparse_01,Eparse_02,NeuroKit_02,Eparse_03,NeuroKit_01,Faker_03,PDFPlumber_01,PDFPlumber_02,PDFPlumber_03,Trafilatura_01,Faker_01,Faker_02,PyPDF2_01,PyPDF2_02}\n                            input_path output_path\nvalidate_artifact.py: error: argument task: invalid choice: 'Trafilatura_03' (choose from 'Eparse_gtb01', 'Eparse_gtb02', 'MoviePy_gen01', 'NeuroKit_gtb01', 'NeuroKit_gtb02', 'NeuroKit_gtb03', 'Pillow_gen01', 'PyPDF2_gtb03', 'PyPDF2_03', 'ScikitImage_gen05', 'ScikitImage_gen06', 'Eparse_01', 'Eparse_02', 'NeuroKit_02', 'Eparse_03', 'NeuroKit_01', 'Faker_03', 'PDFPlumber_01', 'PDFPlumber_02', 'PDFPlumber_03', 'Trafilatura_01', 'Faker_01', 'Faker_02', 'PyPDF2_01', 'PyPDF2_02')"
+    }
+  ]
+}

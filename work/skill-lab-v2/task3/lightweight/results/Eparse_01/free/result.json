@@ -1,0 +1,24 @@
+{
+  "caseId": "Eparse_01",
+  "dataset": "gittaskbench",
+  "group": "free",
+  "requests": 1,
+  "possibleRequests": 1,
+  "generated": true,
+  "registered": true,
+  "executed": true,
+  "submitted": true,
+  "score": 1,
+  "stop": "已交付",
+  "runId": "9d7eaffd-2e12-4cac-8392-4d6a8d9bee24",
+  "executionStatus": "passed",
+  "submitNode": "node-verify-expected-artifact",
+  "elapsedSeconds": 5.22,
+  "judge": {
+    "Process": true,
+    "Result": true,
+    "sha256": "d321920324a79c24bb28c49a75bc44f643d12e7ca66eba81e50a0bd7a90c87c2",
+    "exitCode": 0
+  },
+  "grading": "有效评分"
+}

@@ -100,6 +100,54 @@
           "path": "queries/PyPDF2_01/input/PyPDF2_01_input.pdf",
           "blob": "ad7182fcef9b57b67585e7513499b43bca82cab6"
         }
+      ],
+      "Eparse_01": [
+        {
+          "file": "Eparse_01_input/table_date.xlsx",
+          "blob": "0c1e26d680bfa25b99fbef7397f9694cc7661a03",
+          "path": "queries/Eparse_01/input/Eparse_01_input/table_date.xlsx"
+        },
+        {
+          "file": "Eparse_01_input/table_epa.xlsx",
+          "blob": "331019b032f4bb9ba3510686078a59f6ce378027",
+          "path": "queries/Eparse_01/input/Eparse_01_input/table_epa.xlsx"
+        }
+      ],
+      "Faker_02": [],
+      "PDFPlumber_01": [
+        {
+          "file": "PDFPlumber_01_input.pdf",
+          "blob": "ad7182fcef9b57b67585e7513499b43bca82cab6",
+          "path": "queries/PDFPlumber_01/input/PDFPlumber_01_input.pdf"
+        }
+      ],
+      "NeuroKit_03": [
+        {
+          "file": "NeuroKit_03_input.csv",
+          "blob": "5fb94d5e6df20b2ab7ecf02eb425f53aee95386d",
+          "path": "queries/NeuroKit_03/input/NeuroKit_03_input.csv"
+        }
+      ],
+      "PyPDF2_03": [
+        {
+          "file": "PyPDF2_03_input.pdf",
+          "blob": "f2290d36cddc9b61b0dd4200977663abd4e35423",
+          "path": "queries/PyPDF2_03/input/PyPDF2_03_input.pdf"
+        }
+      ],
+      "Trafilatura_02": [
+        {
+          "file": "Trafilatura_02_input.txt",
+          "blob": "bf0fc0d821e6f2624839c113700f0851516083b1",
+          "path": "queries/Trafilatura_02/input/Trafilatura_02_input.txt"
+        }
+      ],
+      "Trafilatura_03": [
+        {
+          "file": "Trafilatura_03_input.txt",
+          "blob": "552f16a8934f7af6a79f0700c43fdc0facc9b71b",
+          "path": "queries/Trafilatura_03/input/Trafilatura_03_input.txt"
+        }
       ]
     }
   }

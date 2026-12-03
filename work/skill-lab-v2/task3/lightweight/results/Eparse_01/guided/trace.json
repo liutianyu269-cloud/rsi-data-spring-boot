@@ -1,0 +1,108 @@
+{
+  "id": "d7c662a6-d242-4691-ac80-51a3430b15b0",
+  "flowId": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/Eparse_01",
+  "status": "passed",
+  "directory": "work/skill-lab-v2/platform/runs/d7c662a6-d242-4691-ac80-51a3430b15b0",
+  "workflow": {
+    "dataset": "gittaskbench",
+    "caseId": "Eparse_01",
+    "nodes": [
+      {
+        "id": "node-parse-workbook",
+        "skillId": "parse-workbook",
+        "input": {
+          "from": "case",
+          "nodeId": null,
+          "port": "fixtures"
+        }
+      },
+      {
+        "id": "node-gtb-excel-eparse",
+        "skillId": "gtb-excel-eparse",
+        "input": {
+          "from": "node",
+          "nodeId": "node-parse-workbook",
+          "port": "artifact"
+        }
+      },
+      {
+        "id": "node-verify-expected-artifact",
+        "skillId": "verify-expected-artifact",
+        "input": {
+          "from": "node",
+          "nodeId": "node-gtb-excel-eparse",
+          "port": "artifact"
+        }
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node-parse-workbook",
+      "skillId": "parse-workbook",
+      "status": "passed",
+      "elapsedMs": 589,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/parse-workbook",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/gittaskbench/inputs/Eparse_01",
+      "outputType": "Excel 工作簿",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/d7c662a6-d242-4691-ac80-51a3430b15b0/node-parse-workbook/output",
+      "artifacts": [
+        {
+          "path": "Eparse_01_input/table_date.xlsx",
+          "bytes": 8899,
+          "sha256": "08cb7fd475dc9fb02569663d50ffa02a2b55f9ea8cee774bc6ff941fe46c1a8c"
+        },
+        {
+          "path": "Eparse_01_input/table_epa.xlsx",
+          "bytes": 8575,
+          "sha256": "6f7de3fdf05ea5fa93d57c6d6cb7f904b569eb37b939c87464db0c59752470a9"
+        },
+        {
+          "path": "input-inspection.json",
+          "bytes": 84,
+          "sha256": "73b3ef3fc9830ee40751555e44309e6a51013c49ddf425817910dbd4b92dde08"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-gtb-excel-eparse",
+      "skillId": "gtb-excel-eparse",
+      "status": "passed",
+      "elapsedMs": 809,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-excel-eparse",
+      "generation": 2,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/d7c662a6-d242-4691-ac80-51a3430b15b0/node-parse-workbook/output",
+      "outputType": "UTF-8 文本",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/d7c662a6-d242-4691-ac80-51a3430b15b0/node-gtb-excel-eparse/output",
+      "artifacts": [
+        {
+          "path": "eparse_report.txt",
+          "bytes": 945,
+          "sha256": "91574cecf58efa985f0e948597ad78ff91423e2cfadf75f0de2a7966f63c9b83"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-verify-expected-artifact",
+      "skillId": "verify-expected-artifact",
+      "status": "passed",
+      "elapsedMs": 3,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/verify-expected-artifact",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/d7c662a6-d242-4691-ac80-51a3430b15b0/node-gtb-excel-eparse/output",
+      "outputType": "UTF-8 文本",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/d7c662a6-d242-4691-ac80-51a3430b15b0/node-gtb-excel-eparse/output",
+      "artifacts": [
+        {
+          "path": "eparse_report.txt",
+          "bytes": 945,
+          "sha256": "91574cecf58efa985f0e948597ad78ff91423e2cfadf75f0de2a7966f63c9b83"
+        }
+      ],
+      "error": null
+    }
+  ]
+}

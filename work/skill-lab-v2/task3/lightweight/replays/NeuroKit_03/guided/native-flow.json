@@ -1,0 +1,224 @@
+{
+  "id": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_03",
+  "name": "NeuroKit_03",
+  "type": "flow",
+  "title": "导出呼吸速率和峰值指标",
+  "description": null,
+  "params": [],
+  "results": [
+    {
+      "name": "result",
+      "title": null,
+      "description": null,
+      "type": "String",
+      "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_03",
+      "parse": null,
+      "notnull": true,
+      "defaultValue": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "prepare-workflow",
+      "type": "event",
+      "title": null,
+      "async": null,
+      "method": null,
+      "reference": "LIUTIANYU_V2_BEGIN_WORKFLOW",
+      "params": [
+        {
+          "name": "workflowId",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_03/bind/prepare-workflow",
+          "notnull": false,
+          "defaultValue": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_03"
+        }
+      ],
+      "results": [],
+      "schedule": null,
+      "content": null,
+      "contentImports": null
+    },
+    {
+      "id": "node-identify",
+      "type": "flow",
+      "title": null,
+      "async": null,
+      "method": null,
+      "reference": "@com.horsecoder.skilllab.liutianyu/v2/identify-signal",
+      "params": [
+        {
+          "name": "payload",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_03/bind/node-identify",
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_03",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        },
+        {
+          "name": "proceed",
+          "title": null,
+          "description": null,
+          "type": "Boolean",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_03",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "schedule": null,
+      "content": null,
+      "contentImports": null
+    },
+    {
+      "id": "node-process",
+      "type": "flow",
+      "title": null,
+      "async": null,
+      "method": null,
+      "reference": "@com.horsecoder.skilllab.liutianyu/v2/gtb-neurokit-respiration",
+      "params": [
+        {
+          "name": "payload",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_03/bind/node-process",
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_03",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        },
+        {
+          "name": "proceed",
+          "title": null,
+          "description": null,
+          "type": "Boolean",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_03",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "schedule": null,
+      "content": null,
+      "contentImports": null
+    },
+    {
+      "id": "node-check",
+      "type": "flow",
+      "title": null,
+      "async": null,
+      "method": null,
+      "reference": "@com.horsecoder.skilllab.liutianyu/v2/check-signal-csv",
+      "params": [
+        {
+          "name": "payload",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_03/bind/node-check",
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "title": null,
+          "description": null,
+          "type": "String",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_03",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        },
+        {
+          "name": "proceed",
+          "title": null,
+          "description": null,
+          "type": "Boolean",
+          "scope": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_03",
+          "parse": null,
+          "notnull": true,
+          "defaultValue": null
+        }
+      ],
+      "schedule": null,
+      "content": null,
+      "contentImports": null
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "prepare-workflow",
+      "condition": "true",
+      "scope": null
+    },
+    {
+      "source": "prepare-workflow",
+      "target": "node-identify",
+      "condition": "true",
+      "scope": null
+    },
+    {
+      "source": "node-identify",
+      "target": "node-process",
+      "condition": "proceed == true",
+      "scope": null
+    },
+    {
+      "source": "node-identify",
+      "target": "end",
+      "condition": "default",
+      "scope": null
+    },
+    {
+      "source": "node-process",
+      "target": "node-check",
+      "condition": "proceed == true",
+      "scope": null
+    },
+    {
+      "source": "node-process",
+      "target": "end",
+      "condition": "default",
+      "scope": null
+    },
+    {
+      "source": "node-check",
+      "target": "end",
+      "condition": "true",
+      "scope": null
+    }
+  ],
+  "strategies": [],
+  "models": [],
+  "schedule": null
+}

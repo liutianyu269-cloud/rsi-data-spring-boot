@@ -1,0 +1,28 @@
+{
+  "id": "a4ec2229-ea0c-402b-a05d-ef4eb03bb91d",
+  "object": "chat.completion",
+  "created": 1796305669,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"nodes\":[{\"id\":\"node-inspect-schema\",\"skillId\":\"gtb-inspect-faker-schema\",\"input\":{\"from\":\"case\",\"port\":\"fixtures\"}},{\"id\":\"node-faker-tabular\",\"skillId\":\"faker-tabular-fixtures\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-inspect-schema\",\"port\":\"artifact\"}},{\"id\":\"node-verify-csv\",\"skillId\":\"gtb-verify-faker-csv\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-faker-tabular\",\"port\":\"artifact\"}},{\"id\":\"node-check-expected\",\"skillId\":\"verify-expected-artifact\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-verify-csv\",\"port\":\"artifact\"}}],\"submitNode\":\"node-check-expected\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4228,
+    "completion_tokens": 215,
+    "total_tokens": 4443,
+    "prompt_tokens_details": {
+      "cached_tokens": 3994
+    },
+    "prompt_cache_hit_tokens": 3994,
+    "prompt_cache_miss_tokens": 234
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+}

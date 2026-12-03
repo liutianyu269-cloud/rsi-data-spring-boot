@@ -1,0 +1,18 @@
+{
+  "caseId": "Trafilatura_02",
+  "dataset": "gittaskbench",
+  "group": "retrieved",
+  "requests": 2,
+  "possibleRequests": 2,
+  "generated": true,
+  "registered": true,
+  "executed": true,
+  "submitted": false,
+  "score": null,
+  "stop": "执行故障",
+  "runId": "7014b96f-e020-4dde-bd35-069f81c3661f",
+  "executionStatus": "failed",
+  "submitNode": "node-check",
+  "elapsedSeconds": 2.8,
+  "grading": "未评分"
+}

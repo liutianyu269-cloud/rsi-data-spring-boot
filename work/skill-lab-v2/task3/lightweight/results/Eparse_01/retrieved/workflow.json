@@ -1,0 +1,32 @@
+{
+  "dataset": "gittaskbench",
+  "caseId": "Eparse_01",
+  "nodes": [
+    {
+      "id": "node-parse-workbook",
+      "skillId": "parse-workbook",
+      "input": {
+        "from": "case",
+        "port": "fixtures"
+      }
+    },
+    {
+      "id": "node-eparse",
+      "skillId": "gtb-excel-eparse",
+      "input": {
+        "from": "node",
+        "nodeId": "node-parse-workbook",
+        "port": "artifact"
+      }
+    },
+    {
+      "id": "node-verify",
+      "skillId": "verify-expected-artifact",
+      "input": {
+        "from": "node",
+        "nodeId": "node-eparse",
+        "port": "artifact"
+      }
+    }
+  ]
+}

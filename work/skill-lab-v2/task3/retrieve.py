@@ -66,25 +66,27 @@ def retrieve(case, input_type, index):
     }
 
 
-def run(api, output):
+def run(api, output, case_list):
     output.mkdir(parents=True, exist_ok=True)
-    cases = read(RETRIEVAL_DIR / "cases.json")
+    cases = read(case_list)
     rules = read(HERE / "rules.json")
     by_id = {rule["id"]: rule for rule in rules}
     catalog, public_skills = prepare_catalog(api, output)
     skills, fixtures = catalog_types(catalog)
     index = build_index(rules, skills, fixtures)
     decisions = {}
-    for case, order in zip(cases, GROUP_ORDERS, strict=True):
+    for position, case in enumerate(cases):
+        order = GROUP_ORDERS[position % len(GROUP_ORDERS)]
         fixture = fixtures[(case["dataset"], case["id"])]
         input_type = skills[fixture["skillId"]]["inputType"]
         root = BACKEND / fixture["inputRoot"]
-        files = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in root.iterdir() if path.is_file()}
+        files = {path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+                 for path in root.rglob("*") if path.is_file()}
         if files != case["files"]:
             raise ValueError(f"留出题输入与冻结清单不同 {case['id']}")
         decisions[case["id"]] = {**retrieve(case, input_type, index), "groupOrder": list(order)}
     frozen = {
-        "caseListSha256": hashlib.sha256((RETRIEVAL_DIR / "cases.json").read_bytes()).hexdigest(),
+        "caseListSha256": hashlib.sha256(case_list.read_bytes()).hexdigest(),
         "retrieverSha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "topK": RETRIEVAL_LIMIT,
         "index": index,
@@ -110,10 +112,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--api", default="http://127.0.0.1:33479/api/skill-lab/v2")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--case-list", type=Path, default=RETRIEVAL_DIR / "cases.json")
     args = parser.parse_args()
     if not re.fullmatch(r"http://127\.0\.0\.1:\d+/api/skill-lab/v2", args.api):
         parser.error("课程后端须为本机地址")
-    run(args.api, args.out)
+    run(args.api, args.out, args.case_list)
 
 
 if __name__ == "__main__":

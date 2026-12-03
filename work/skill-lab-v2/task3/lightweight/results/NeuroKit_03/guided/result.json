@@ -1,0 +1,18 @@
+{
+  "caseId": "NeuroKit_03",
+  "dataset": "gittaskbench",
+  "group": "guided",
+  "requests": 1,
+  "possibleRequests": 1,
+  "generated": true,
+  "registered": true,
+  "executed": true,
+  "submitted": false,
+  "score": null,
+  "stop": "执行故障",
+  "runId": "bcce1552-1039-4625-b802-81ac69f516f2",
+  "executionStatus": "failed",
+  "submitNode": "node-check",
+  "elapsedSeconds": 3.88,
+  "grading": "未评分"
+}

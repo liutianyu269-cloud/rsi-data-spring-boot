@@ -11,13 +11,15 @@ import shutil
 OUTPUTS = {
     "Eparse_gtb01": "eparse_report.txt", "Eparse_gtb02": "eparse_cells.jsonl",
     "MoviePy_gen01": "resized_output.mp4", "NeuroKit_gtb01": "eda_scr_metrics.csv",
-    "NeuroKit_gtb02": "ecg_peaks.csv", "NeuroKit_gtb03": "eog_metrics.csv",
+    "NeuroKit_gtb02": "ecg_peaks.csv", "NeuroKit_gtb03": "eog_metrics.csv", "NeuroKit_03": "eog_metrics.csv",
     "Pillow_gen01": "color_mask.png", "PyPDF2_gtb03": "pdf_metadata.json",
+    "PyPDF2_03": "pdf_metadata.json",
     "ScikitImage_gen05": "labeled_components.png", "ScikitImage_gen06": "mask.png",
     "Eparse_01": "eparse_report.txt", "Eparse_02": "eparse_cells.jsonl", "NeuroKit_02": "ecg_peaks.csv",
     "Eparse_03": "workbook.json", "NeuroKit_01": "eda_events.csv", "Faker_03": "fake_text.txt",
     "PDFPlumber_01": "first_page.txt", "PDFPlumber_02": "tables.csv", "PDFPlumber_03": "emails.txt",
     "Trafilatura_01": "article.txt",
+    "Trafilatura_03": "metadata.txt",
     "Faker_01": "users.csv", "Faker_02": "companies.csv",
     "PyPDF2_01": "document.txt", "PyPDF2_02": "pages",
 }
@@ -98,7 +100,7 @@ def validate(task, artifact, source=None):
             checks["populatedSourceCells"] = len(populated)
             checks["matchesSourceCellValues"] = True
         return checks
-    if task == "PyPDF2_gtb03":
+    if task in {"PyPDF2_gtb03", "PyPDF2_03"}:
         fields = json.loads(artifact.read_text(encoding="utf-8"))
         require(isinstance(fields, dict) and fields and all(isinstance(value, str) for value in fields.values()),
                 "Expected a metadata object with source text values")
@@ -111,7 +113,7 @@ def validate(task, artifact, source=None):
                     raise
                 from pypdf import PdfReader
 
-            with (source / "PyPDF2_gtb03_input.pdf").open("rb") as stream:
+            with (source / f"{task}_input.pdf").open("rb") as stream:
                 metadata = PdfReader(stream).metadata or {}
                 required = {field for field in ("Author", "Title", "CreationDate") if metadata.get("/" + field) is not None}
                 require(required <= fields.keys(), "Missing a named metadata field present in the PDF")
@@ -148,6 +150,11 @@ def validate(task, artifact, source=None):
         text = artifact.read_text(encoding="utf-8")
         require(text.strip(), "The extracted text is empty")
         return {"textCharacters": len(text)}
+    if task == "Trafilatura_03":
+        pairs = dict(line.split(":", 1) for line in artifact.read_text(encoding="utf-8").splitlines())
+        require(set(pairs) == {"title", "author", "date", "url"}, "Unexpected metadata fields")
+        require(pairs["title"].strip() and pairs["url"].strip(), "Missing metadata title or URL")
+        return {"metadataFields": sorted(pairs)}
     if task == "PDFPlumber_02":
         with artifact.open(encoding="utf-8", newline="") as stream:
             rows = list(csv.reader(stream))

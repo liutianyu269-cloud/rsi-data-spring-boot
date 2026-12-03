@@ -1,0 +1,28 @@
+{
+  "id": "500d115c-a8b8-4834-ac4e-f59d9dc1cecb",
+  "object": "chat.completion",
+  "created": 1796305685,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"nodes\":[{\"id\":\"node-identify\",\"skillId\":\"identify-signal\",\"input\":{\"from\":\"case\",\"port\":\"fixtures\"}},{\"id\":\"node-process\",\"skillId\":\"gtb-neurokit-respiration\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-identify\",\"port\":\"artifact\"}},{\"id\":\"node-check\",\"skillId\":\"check-signal-csv\",\"input\":{\"from\":\"node\",\"nodeId\":\"node-process\",\"port\":\"artifact\"}}],\"submitNode\":\"node-check\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5235,
+    "completion_tokens": 138,
+    "total_tokens": 5373,
+    "prompt_tokens_details": {
+      "cached_tokens": 4160
+    },
+    "prompt_cache_hit_tokens": 4160,
+    "prompt_cache_miss_tokens": 1075
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+}

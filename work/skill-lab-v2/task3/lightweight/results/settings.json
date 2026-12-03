@@ -1,0 +1,393 @@
+{
+  "skills": [
+    {
+      "id": "check-cell-jsonl",
+      "title": "验收单元格 JSON Lines",
+      "description": "重新打开上一步的产物，检查格式和关键属性，保留原产物与验收记录。",
+      "inputType": "JSON Lines",
+      "outputType": "JSON Lines"
+    },
+    {
+      "id": "check-metadata-json",
+      "title": "验收 PDF 元数据 JSON",
+      "description": "重新打开上一步的产物，检查格式和关键属性，保留原产物与验收记录。",
+      "inputType": "JSON",
+      "outputType": "JSON"
+    },
+    {
+      "id": "check-png-mask",
+      "title": "验收 PNG 掩膜",
+      "description": "重新打开上一步的产物，检查格式和关键属性，保留原产物与验收记录。",
+      "inputType": "PNG 图像",
+      "outputType": "PNG 图像"
+    },
+    {
+      "id": "check-signal-csv",
+      "title": "验收信号指标 CSV",
+      "description": "重新打开上一步的产物，检查格式和关键属性，保留原产物与验收记录。",
+      "inputType": "CSV 指标表",
+      "outputType": "CSV 指标表"
+    },
+    {
+      "id": "faker-tabular-fixtures",
+      "title": "Faker 表格样本生成",
+      "description": "按表头顺序把 CSV 列映射到 Faker provider，固定随机种子生成可复跑的合成用户或公司数据。",
+      "inputType": "题目指定的行数与列映射，无文件输入",
+      "outputType": "UTF-8 CSV"
+    },
+    {
+      "id": "gtb-excel-eparse",
+      "title": "GitTaskBench · Eparse 工作簿导出",
+      "description": "按工作表导出电子表格报告或单元格 JSON Lines。",
+      "inputType": "Excel 工作簿",
+      "outputType": "TXT / JSONL"
+    },
+    {
+      "id": "gtb-excel-workbook-json",
+      "title": "Excel 工作簿导出 JSON",
+      "description": "Excel 工作簿导出 JSON",
+      "inputType": "Excel 工作簿",
+      "outputType": "UTF-8 JSON"
+    },
+    {
+      "id": "gtb-faker-text",
+      "title": "替换为合成文本",
+      "description": "替换为合成文本",
+      "inputType": "UTF-8 文本",
+      "outputType": "UTF-8 文本"
+    },
+    {
+      "id": "gtb-inspect-eparse-03",
+      "title": "检查输入 · Excel 工作簿导出 JSON",
+      "description": "检查输入 · Excel 工作簿导出 JSON",
+      "inputType": "Excel 工作簿",
+      "outputType": "Excel 工作簿"
+    },
+    {
+      "id": "gtb-inspect-faker-03",
+      "title": "检查输入 · 替换为合成文本",
+      "description": "检查输入 · 替换为合成文本",
+      "inputType": "UTF-8 文本",
+      "outputType": "UTF-8 文本"
+    },
+    {
+      "id": "gtb-inspect-faker-schema",
+      "title": "读取合成表格约定",
+      "description": "读取合成表格约定",
+      "inputType": "题目指定的行数与列映射，无文件输入",
+      "outputType": "题目指定的行数与列映射，无文件输入"
+    },
+    {
+      "id": "gtb-inspect-neurokit-01",
+      "title": "检查输入 · 提取 EDA 的 SCR 起点、峰值位置与高度",
+      "description": "检查输入 · 提取 EDA 的 SCR 起点、峰值位置与高度",
+      "inputType": "生理信号 CSV",
+      "outputType": "生理信号 CSV"
+    },
+    {
+      "id": "gtb-inspect-pdf-pages",
+      "title": "识别 PDF 页面结构",
+      "description": "识别 PDF 页面结构",
+      "inputType": "PDF",
+      "outputType": "PDF"
+    },
+    {
+      "id": "gtb-inspect-pdfplumber-01",
+      "title": "检查输入 · 导出 PDF 首页文本",
+      "description": "检查输入 · 导出 PDF 首页文本",
+      "inputType": "PDF 文档",
+      "outputType": "PDF 文档"
+    },
+    {
+      "id": "gtb-inspect-pdfplumber-02",
+      "title": "检查输入 · 提取 PDF 前两页表格",
+      "description": "检查输入 · 提取 PDF 前两页表格",
+      "inputType": "PDF 文档",
+      "outputType": "PDF 文档"
+    },
+    {
+      "id": "gtb-inspect-pdfplumber-03",
+      "title": "检查输入 · 提取 PDF 中的电子邮件地址",
+      "description": "检查输入 · 提取 PDF 中的电子邮件地址",
+      "inputType": "PDF 文档",
+      "outputType": "PDF 文档"
+    },
+    {
+      "id": "gtb-inspect-trafilatura-01",
+      "title": "检查输入 · 提取网页文章正文",
+      "description": "检查输入 · 提取网页文章正文",
+      "inputType": "公开 HTML 快照及 URL",
+      "outputType": "公开 HTML 快照及 URL"
+    },
+    {
+      "id": "gtb-neurokit-respiration",
+      "title": "导出呼吸速率和峰值指标",
+      "description": "从输入 CSV 中读取 RSP 呼吸通道，按 100 Hz 提取速率、峰值时间和数量。",
+      "inputType": "采样信号 CSV",
+      "outputType": "CSV 指标表"
+    },
+    {
+      "id": "gtb-neurokit-scr-events",
+      "title": "提取 EDA 的 SCR 起点、峰值位置与高度",
+      "description": "提取 EDA 的 SCR 起点、峰值位置与高度",
+      "inputType": "生理信号 CSV",
+      "outputType": "UTF-8 CSV"
+    },
+    {
+      "id": "gtb-neurokit-signals",
+      "title": "GitTaskBench · NeuroKit2 信号处理",
+      "description": "提取 EDA、ECG 与呼吸指标。",
+      "inputType": "采样信号 CSV",
+      "outputType": "指标 CSV"
+    },
+    {
+      "id": "gtb-pdf-metadata",
+      "title": "导出 PDF 元数据",
+      "description": "读取文档的作者、标题和创建时间，将源字段值导出为 JSON。",
+      "inputType": "PDF 文档",
+      "outputType": "JSON"
+    },
+    {
+      "id": "gtb-pdfplumber-emails",
+      "title": "提取 PDF 中的电子邮件地址",
+      "description": "提取 PDF 中的电子邮件地址",
+      "inputType": "PDF 文档",
+      "outputType": "UTF-8 文本"
+    },
+    {
+      "id": "gtb-pdfplumber-tables",
+      "title": "提取 PDF 前两页表格",
+      "description": "提取 PDF 前两页表格",
+      "inputType": "PDF 文档",
+      "outputType": "UTF-8 CSV"
+    },
+    {
+      "id": "gtb-pdfplumber-text",
+      "title": "导出 PDF 首页文本",
+      "description": "导出 PDF 首页文本",
+      "inputType": "PDF 文档",
+      "outputType": "UTF-8 文本"
+    },
+    {
+      "id": "gtb-verify-eparse-03",
+      "title": "验收输出 · Excel 工作簿导出 JSON",
+      "description": "验收输出 · Excel 工作簿导出 JSON",
+      "inputType": "UTF-8 JSON",
+      "outputType": "UTF-8 JSON"
+    },
+    {
+      "id": "gtb-verify-faker-03",
+      "title": "验收输出 · 替换为合成文本",
+      "description": "验收输出 · 替换为合成文本",
+      "inputType": "UTF-8 文本",
+      "outputType": "UTF-8 文本"
+    },
+    {
+      "id": "gtb-verify-faker-csv",
+      "title": "验收合成 CSV",
+      "description": "验收合成 CSV",
+      "inputType": "UTF-8 CSV",
+      "outputType": "UTF-8 CSV"
+    },
+    {
+      "id": "gtb-verify-neurokit-01",
+      "title": "验收输出 · 提取 EDA 的 SCR 起点、峰值位置与高度",
+      "description": "验收输出 · 提取 EDA 的 SCR 起点、峰值位置与高度",
+      "inputType": "UTF-8 CSV",
+      "outputType": "UTF-8 CSV"
+    },
+    {
+      "id": "gtb-verify-pdfplumber-01",
+      "title": "验收输出 · 导出 PDF 首页文本",
+      "description": "验收输出 · 导出 PDF 首页文本",
+      "inputType": "UTF-8 文本",
+      "outputType": "UTF-8 文本"
+    },
+    {
+      "id": "gtb-verify-pdfplumber-02",
+      "title": "验收输出 · 提取 PDF 前两页表格",
+      "description": "验收输出 · 提取 PDF 前两页表格",
+      "inputType": "UTF-8 CSV",
+      "outputType": "UTF-8 CSV"
+    },
+    {
+      "id": "gtb-verify-pdfplumber-03",
+      "title": "验收输出 · 提取 PDF 中的电子邮件地址",
+      "description": "验收输出 · 提取 PDF 中的电子邮件地址",
+      "inputType": "UTF-8 文本",
+      "outputType": "UTF-8 文本"
+    },
+    {
+      "id": "gtb-verify-pypdf2-01",
+      "title": "验收 PDF 文本",
+      "description": "验收 PDF 文本",
+      "inputType": "UTF-8 TXT",
+      "outputType": "UTF-8 TXT"
+    },
+    {
+      "id": "gtb-verify-pypdf2-02",
+      "title": "验收单页 PDF",
+      "description": "验收单页 PDF",
+      "inputType": "单页 PDF 目录",
+      "outputType": "单页 PDF 目录"
+    },
+    {
+      "id": "gtb-verify-trafilatura-01",
+      "title": "验收输出 · 提取网页文章正文",
+      "description": "验收输出 · 提取网页文章正文",
+      "inputType": "UTF-8 文本",
+      "outputType": "UTF-8 文本"
+    },
+    {
+      "id": "gtb-web-article",
+      "title": "提取网页文章正文",
+      "description": "提取网页文章正文",
+      "inputType": "公开 HTML 快照及 URL",
+      "outputType": "UTF-8 文本"
+    },
+    {
+      "id": "gtb-web-markdown",
+      "title": "网页快照转 Markdown",
+      "description": "读取固定 HTML 快照并提取网页正文、标题和链接，导出 Markdown。",
+      "inputType": "公开 HTML 快照及 URL",
+      "outputType": "Markdown"
+    },
+    {
+      "id": "gtb-web-metadata",
+      "title": "导出网页元数据",
+      "description": "从固定 HTML 快照读取标题、作者、日期和 URL，导出逐行键值文本。",
+      "inputType": "公开 HTML 快照及 URL",
+      "outputType": "UTF-8 文本"
+    },
+    {
+      "id": "identify-color-image",
+      "title": "识别原图尺寸与颜色模式",
+      "description": "打开原始输入，识别结构或采样属性，并转发同一份输入。",
+      "inputType": "JPEG / PNG",
+      "outputType": "JPEG / PNG"
+    },
+    {
+      "id": "identify-mask-input",
+      "title": "识别待处理的掩膜图像",
+      "description": "打开原始输入，识别结构或采样属性，并转发同一份输入。",
+      "inputType": "PNG 图像",
+      "outputType": "PNG 图像"
+    },
+    {
+      "id": "identify-signal",
+      "title": "识别采样信号与通道",
+      "description": "打开原始输入，识别结构或采样属性，并转发同一份输入。",
+      "inputType": "采样信号 CSV",
+      "outputType": "采样信号 CSV"
+    },
+    {
+      "id": "parse-pdf",
+      "title": "解析 PDF 文档信息",
+      "description": "打开原始输入，识别结构或采样属性，并转发同一份输入。",
+      "inputType": "PDF 文档",
+      "outputType": "PDF 文档"
+    },
+    {
+      "id": "parse-workbook",
+      "title": "解析工作簿结构",
+      "description": "打开原始输入，识别结构或采样属性，并转发同一份输入。",
+      "inputType": "Excel 工作簿",
+      "outputType": "Excel 工作簿"
+    },
+    {
+      "id": "pdf-inspect",
+      "title": "PDF 元数据与页提取",
+      "description": "导出 PDF 元数据，或提取页面并保留几何参数。",
+      "inputType": "PDF 文档",
+      "outputType": "JSON / PDF"
+    },
+    {
+      "id": "pillow-images",
+      "title": "Pillow 图像变换",
+      "description": "生成 HSV 掩膜、保留透明索引以及等比下采样。",
+      "inputType": "JPEG / PNG",
+      "outputType": "PNG / GIF"
+    },
+    {
+      "id": "pypdf-page-operations",
+      "title": "PDF 逐页处理",
+      "description": "用 pypdf 按原文件顺序读取页面，抽取文本或逐页写入独立 PDF。",
+      "inputType": "PDF",
+      "outputType": "UTF-8 TXT 或单页 PDF 目录"
+    },
+    {
+      "id": "scikitimage-masks",
+      "title": "scikit-image 图像分割",
+      "description": "计算 Otsu 阈值，或为二值掩膜的连通区域着色。",
+      "inputType": "PNG 图像",
+      "outputType": "PNG"
+    },
+    {
+      "id": "verify-expected-artifact",
+      "title": "检查预期产物",
+      "description": "检查本场景要求的路径并继续传递产物目录。",
+      "inputType": "*",
+      "outputType": "$input"
+    },
+    {
+      "id": "write-artifact-manifest",
+      "title": "生成产物清单",
+      "description": "读取上游产物并记录文件相对路径、大小与 SHA-256。",
+      "inputType": "*",
+      "outputType": "artifact-manifest/json"
+    }
+  ],
+  "scriptSha256": {
+    "check-cell-jsonl": "91ba0937f7e00873b65a345bdb94789dd5ffc8235cf9710dc90d3ebf9567475e",
+    "check-metadata-json": "91ba0937f7e00873b65a345bdb94789dd5ffc8235cf9710dc90d3ebf9567475e",
+    "check-png-mask": "91ba0937f7e00873b65a345bdb94789dd5ffc8235cf9710dc90d3ebf9567475e",
+    "check-signal-csv": "91ba0937f7e00873b65a345bdb94789dd5ffc8235cf9710dc90d3ebf9567475e",
+    "faker-tabular-fixtures": "26edd0790df9603426e5c92ed3710faad86e716513259037b92887c848597385",
+    "gtb-excel-eparse": "6dd3e10cec08c32d34939ce0add11c162041ab5f69a133f27558d46da0411911",
+    "gtb-excel-workbook-json": "6dd3e10cec08c32d34939ce0add11c162041ab5f69a133f27558d46da0411911",
+    "gtb-faker-text": "26edd0790df9603426e5c92ed3710faad86e716513259037b92887c848597385",
+    "gtb-inspect-eparse-03": "c8bb76d406cf365e34d8046383966f57f32b23985802206dfd5b3c9d56da94ea",
+    "gtb-inspect-faker-03": "c8bb76d406cf365e34d8046383966f57f32b23985802206dfd5b3c9d56da94ea",
+    "gtb-inspect-faker-schema": "c8bb76d406cf365e34d8046383966f57f32b23985802206dfd5b3c9d56da94ea",
+    "gtb-inspect-neurokit-01": "c8bb76d406cf365e34d8046383966f57f32b23985802206dfd5b3c9d56da94ea",
+    "gtb-inspect-pdf-pages": "c8bb76d406cf365e34d8046383966f57f32b23985802206dfd5b3c9d56da94ea",
+    "gtb-inspect-pdfplumber-01": "c8bb76d406cf365e34d8046383966f57f32b23985802206dfd5b3c9d56da94ea",
+    "gtb-inspect-pdfplumber-02": "c8bb76d406cf365e34d8046383966f57f32b23985802206dfd5b3c9d56da94ea",
+    "gtb-inspect-pdfplumber-03": "c8bb76d406cf365e34d8046383966f57f32b23985802206dfd5b3c9d56da94ea",
+    "gtb-inspect-trafilatura-01": "c8bb76d406cf365e34d8046383966f57f32b23985802206dfd5b3c9d56da94ea",
+    "gtb-neurokit-respiration": "10c9674b5affc718a1cb89e4c1058756a43d0ef437f245f20a0ee72acb77da8c",
+    "gtb-neurokit-scr-events": "10c9674b5affc718a1cb89e4c1058756a43d0ef437f245f20a0ee72acb77da8c",
+    "gtb-neurokit-signals": "10c9674b5affc718a1cb89e4c1058756a43d0ef437f245f20a0ee72acb77da8c",
+    "gtb-pdf-metadata": "7cc7cc0d2cd8b14b88697b80d7947cda5f48c6abafffd726d5e94b4e9a87aede",
+    "gtb-pdfplumber-emails": "5ecadf402c68458b01ad216d4d5ad95b3719282a8fa22e8a4ee76ade77bf4b87",
+    "gtb-pdfplumber-tables": "5ecadf402c68458b01ad216d4d5ad95b3719282a8fa22e8a4ee76ade77bf4b87",
+    "gtb-pdfplumber-text": "5ecadf402c68458b01ad216d4d5ad95b3719282a8fa22e8a4ee76ade77bf4b87",
+    "gtb-verify-eparse-03": "91ba0937f7e00873b65a345bdb94789dd5ffc8235cf9710dc90d3ebf9567475e",
+    "gtb-verify-faker-03": "91ba0937f7e00873b65a345bdb94789dd5ffc8235cf9710dc90d3ebf9567475e",
+    "gtb-verify-faker-csv": "91ba0937f7e00873b65a345bdb94789dd5ffc8235cf9710dc90d3ebf9567475e",
+    "gtb-verify-neurokit-01": "91ba0937f7e00873b65a345bdb94789dd5ffc8235cf9710dc90d3ebf9567475e",
+    "gtb-verify-pdfplumber-01": "91ba0937f7e00873b65a345bdb94789dd5ffc8235cf9710dc90d3ebf9567475e",
+    "gtb-verify-pdfplumber-02": "91ba0937f7e00873b65a345bdb94789dd5ffc8235cf9710dc90d3ebf9567475e",
+    "gtb-verify-pdfplumber-03": "91ba0937f7e00873b65a345bdb94789dd5ffc8235cf9710dc90d3ebf9567475e",
+    "gtb-verify-pypdf2-01": "91ba0937f7e00873b65a345bdb94789dd5ffc8235cf9710dc90d3ebf9567475e",
+    "gtb-verify-pypdf2-02": "91ba0937f7e00873b65a345bdb94789dd5ffc8235cf9710dc90d3ebf9567475e",
+    "gtb-verify-trafilatura-01": "91ba0937f7e00873b65a345bdb94789dd5ffc8235cf9710dc90d3ebf9567475e",
+    "gtb-web-article": "5da89752015cb597611861ce67b44e7a32a4ae1b5a7c42051b2a719205ca19a7",
+    "gtb-web-markdown": "05f2f754c0a76d9fd441b30188b3faac6010bf4d28639bb300e3de6ff3e0a454",
+    "gtb-web-metadata": "e09afc57706515a0d8406a08f4fe4909fabfc937762697d119c340f8a8fb50c1",
+    "identify-color-image": "c8bb76d406cf365e34d8046383966f57f32b23985802206dfd5b3c9d56da94ea",
+    "identify-mask-input": "c8bb76d406cf365e34d8046383966f57f32b23985802206dfd5b3c9d56da94ea",
+    "identify-signal": "c8bb76d406cf365e34d8046383966f57f32b23985802206dfd5b3c9d56da94ea",
+    "parse-pdf": "c8bb76d406cf365e34d8046383966f57f32b23985802206dfd5b3c9d56da94ea",
+    "parse-workbook": "c8bb76d406cf365e34d8046383966f57f32b23985802206dfd5b3c9d56da94ea",
+    "pdf-inspect": "7cc7cc0d2cd8b14b88697b80d7947cda5f48c6abafffd726d5e94b4e9a87aede",
+    "pillow-images": "2bf74f6d398f54fc8866aa630f293d6ac45624960320443f4068d8bf2d2b80ae",
+    "pypdf-page-operations": "4f1357bcc7830e59ce19e82a8314a8c75405d65f9c94bba2cc3ac5ca341db7ab",
+    "scikitimage-masks": "a60a44a0709d8d2bdafc716507fc34c2f01d98b60895a37be3c33f58ac667902"
+  },
+  "model": "deepseek-flash",
+  "limit": 6,
+  "promptSha256": "0e352e13e9174db77e9764f663f117daf3a2b5859a4a78e31c0a38f391321e37",
+  "rulesSha256": "5160c83166d484b0803239453c96771bedafd189f3d18c2137f5df435fe869fb",
+  "casesSha256": "7bde5d1fc970a17b62c2b160ae6efc49e8ed6f419d2f58ad60b8ddad83c5810c"
+}

@@ -1,0 +1,21 @@
+{
+  "caseId": "Trafilatura_02",
+  "group": "free",
+  "sourceRunId": "37d71b2f-743e-4389-bc4c-27b3ee4c0be9",
+  "runId": "ad4dc7e8-afec-4cc5-b7b3-d147bd2f2c0c",
+  "kind": "人工更正 Skill 绑定后回放",
+  "localValidatorSha256": "4c907555e13a37116654e8620d08688f303d2253c76ebe5b171c775c1dc000d3",
+  "requests": 0,
+  "executed": true,
+  "submitted": true,
+  "executionStatus": "passed",
+  "stop": "已交付",
+  "score": 0,
+  "judge": {
+    "Process": true,
+    "Result": false,
+    "sha256": "2929c72c76ea3de154feefd10adc3e35e2ac0ac4ae8740d9d62e660de6c156dc",
+    "exitCode": 0
+  },
+  "grading": "有效评分"
+}

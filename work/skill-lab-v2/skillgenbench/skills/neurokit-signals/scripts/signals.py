@@ -77,6 +77,7 @@ TASKS = {
     "NeuroKit_gtb01": ("eda_scr_metrics.csv", summarize_eda),
     "NeuroKit_gtb02": ("ecg_peaks.csv", extract_ecg_peaks),
     "NeuroKit_gtb03": ("eog_metrics.csv", extract_respiratory_metrics),
+    "NeuroKit_03": ("eog_metrics.csv", extract_respiratory_metrics),
     "NeuroKit_02": ("ecg_peaks.csv", extract_ecg_peaks),
     "NeuroKit_01": ("eda_events.csv", extract_scr_events),
 }

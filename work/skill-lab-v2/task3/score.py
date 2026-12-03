@@ -19,8 +19,10 @@ def native_grader(case, frozen, sgb, gtb):
         references={"Eparse_02":"gt.txt","Eparse_03":"gt.json","NeuroKit_02":"gt.csv",
                     "Trafilatura_01":"gt.txt","PDFPlumber_02":"gt.csv","PyPDF2_02":"gt",
                     "Faker_03":"gt.txt","NeuroKit_01":"gt.csv","PDFPlumber_03":"gt.txt"}
-        references["PyPDF2_01"] = "gt.txt"
-        reference = gtb/"groundtruth"/cid/references[cid] if cid != "Faker_01" else None
+        references.update({"PyPDF2_01": "gt.txt", "Eparse_01": "gt.txt", "PDFPlumber_01": "gt.txt",
+                           "NeuroKit_03": "gt.csv", "PyPDF2_03": "gt.json",
+                           "Trafilatura_02": "gt.md", "Trafilatura_03": "gt.txt"})
+        reference = gtb/"groundtruth"/cid/references[cid] if cid not in {"Faker_01", "Faker_02"} else None
         return gtb/"test_scripts"/cid/"test_script.py", reference
     for root in frozen:
         entry=next((t for t in read(root/"index.json")["tasks"] if t["id"]==cid),None)
@@ -56,6 +58,9 @@ def grade(case, folder, private, frozen, sgb, python, gtb):
                 native.write_bytes(record.read_bytes())
             process,success=rows[0]["Process"],rows[0]["Result"]
             state["judge"]={"Process":process,"Result":success,"sha256":hashlib.sha256(script.read_bytes()).hexdigest(),"exitCode":run.returncode}
+            comments = rows[0].get("comments", "")
+            if isinstance(comments, str) and "Traceback (most recent call last):" in comments:
+                raise RuntimeError("原评分器记录 Python 异常，判分结果不可用")
             if not process: raise RuntimeError("原评分器返回 Process=false，须核对隔离端日志")
             state.update(score=int(success),grading="有效评分")
             state.pop("gradingError", None)

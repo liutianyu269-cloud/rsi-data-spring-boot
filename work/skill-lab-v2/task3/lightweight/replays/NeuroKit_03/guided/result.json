@@ -1,0 +1,22 @@
+{
+  "caseId": "NeuroKit_03",
+  "group": "guided",
+  "sourceRunId": "bcce1552-1039-4625-b802-81ac69f516f2",
+  "runId": "5ac1dc2f-2748-43dd-99e5-b3cca15c29cf",
+  "kind": "修正验收兼容性后回放",
+  "localValidatorSha256": "4c907555e13a37116654e8620d08688f303d2253c76ebe5b171c775c1dc000d3",
+  "requests": 0,
+  "executed": true,
+  "submitted": true,
+  "executionStatus": "passed",
+  "stop": "已交付",
+  "score": null,
+  "judge": {
+    "Process": true,
+    "Result": false,
+    "sha256": "4e2af6b6d72b50d78b8e171ce401ad2d0cee0a18a128e5f302c301de9c4dc604",
+    "exitCode": 0
+  },
+  "grading": "评分故障",
+  "gradingError": "原评分器记录 Python 异常，判分结果不可用"
+}

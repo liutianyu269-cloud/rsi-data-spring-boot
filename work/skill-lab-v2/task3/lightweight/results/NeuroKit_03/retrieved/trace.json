@@ -1,0 +1,103 @@
+{
+  "id": "ef608b83-fb66-4591-bd82-b6a798581482",
+  "flowId": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_03",
+  "status": "passed",
+  "directory": "work/skill-lab-v2/platform/runs/ef608b83-fb66-4591-bd82-b6a798581482",
+  "workflow": {
+    "dataset": "gittaskbench",
+    "caseId": "NeuroKit_03",
+    "nodes": [
+      {
+        "id": "node-identify",
+        "skillId": "identify-signal",
+        "input": {
+          "from": "case",
+          "nodeId": null,
+          "port": "fixtures"
+        }
+      },
+      {
+        "id": "node-process",
+        "skillId": "gtb-neurokit-signals",
+        "input": {
+          "from": "node",
+          "nodeId": "node-identify",
+          "port": "artifact"
+        }
+      },
+      {
+        "id": "node-verify",
+        "skillId": "verify-expected-artifact",
+        "input": {
+          "from": "node",
+          "nodeId": "node-process",
+          "port": "artifact"
+        }
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node-identify",
+      "skillId": "identify-signal",
+      "status": "passed",
+      "elapsedMs": 292,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/identify-signal",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/gittaskbench/inputs/NeuroKit_03",
+      "outputType": "采样信号 CSV",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/ef608b83-fb66-4591-bd82-b6a798581482/node-identify/output",
+      "artifacts": [
+        {
+          "path": "input-inspection.json",
+          "bytes": 116,
+          "sha256": "a638310ae5bf3f8e04a879a309eb0a89a0df2cc64b996a0d73b1d5159a2bee28"
+        },
+        {
+          "path": "NeuroKit_03_input.csv",
+          "bytes": 524288,
+          "sha256": "2aeee2d9a49daa4c971fddfa5f685e71d39a3a9d7ac5bc240e735ab81ad8120e"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-process",
+      "skillId": "gtb-neurokit-signals",
+      "status": "passed",
+      "elapsedMs": 2661,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-neurokit-signals",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/ef608b83-fb66-4591-bd82-b6a798581482/node-identify/output",
+      "outputType": "指标 CSV",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/ef608b83-fb66-4591-bd82-b6a798581482/node-process/output",
+      "artifacts": [
+        {
+          "path": "eog_metrics.csv",
+          "bytes": 213,
+          "sha256": "86b360ef2669432055c5db3e4ff65aa9a8faaa5c5399a73ea5a1beae6b6df560"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-verify",
+      "skillId": "verify-expected-artifact",
+      "status": "passed",
+      "elapsedMs": 4,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/verify-expected-artifact",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/ef608b83-fb66-4591-bd82-b6a798581482/node-process/output",
+      "outputType": "指标 CSV",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/ef608b83-fb66-4591-bd82-b6a798581482/node-process/output",
+      "artifacts": [
+        {
+          "path": "eog_metrics.csv",
+          "bytes": 213,
+          "sha256": "86b360ef2669432055c5db3e4ff65aa9a8faaa5c5399a73ea5a1beae6b6df560"
+        }
+      ],
+      "error": null
+    }
+  ]
+}

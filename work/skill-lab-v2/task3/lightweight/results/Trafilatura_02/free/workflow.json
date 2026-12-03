@@ -1,0 +1,41 @@
+{
+  "dataset": "gittaskbench",
+  "caseId": "Trafilatura_02",
+  "nodes": [
+    {
+      "id": "node-inspect",
+      "skillId": "gtb-inspect-trafilatura-01",
+      "input": {
+        "from": "case",
+        "port": "fixtures"
+      }
+    },
+    {
+      "id": "node-article",
+      "skillId": "gtb-web-article",
+      "input": {
+        "from": "node",
+        "nodeId": "node-inspect",
+        "port": "artifact"
+      }
+    },
+    {
+      "id": "node-verify",
+      "skillId": "gtb-verify-trafilatura-01",
+      "input": {
+        "from": "node",
+        "nodeId": "node-article",
+        "port": "artifact"
+      }
+    },
+    {
+      "id": "node-check",
+      "skillId": "verify-expected-artifact",
+      "input": {
+        "from": "node",
+        "nodeId": "node-verify",
+        "port": "artifact"
+      }
+    }
+  ]
+}

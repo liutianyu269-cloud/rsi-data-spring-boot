@@ -1,0 +1,32 @@
+{
+  "dataset": "gittaskbench",
+  "caseId": "NeuroKit_03",
+  "nodes": [
+    {
+      "id": "node-identify",
+      "skillId": "identify-signal",
+      "input": {
+        "from": "case",
+        "port": "fixtures"
+      }
+    },
+    {
+      "id": "node-process",
+      "skillId": "gtb-neurokit-signals",
+      "input": {
+        "from": "node",
+        "nodeId": "node-identify",
+        "port": "artifact"
+      }
+    },
+    {
+      "id": "node-verify",
+      "skillId": "verify-expected-artifact",
+      "input": {
+        "from": "node",
+        "nodeId": "node-process",
+        "port": "artifact"
+      }
+    }
+  ]
+}

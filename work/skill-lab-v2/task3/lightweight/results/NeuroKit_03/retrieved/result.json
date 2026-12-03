@@ -1,0 +1,25 @@
+{
+  "caseId": "NeuroKit_03",
+  "dataset": "gittaskbench",
+  "group": "retrieved",
+  "requests": 2,
+  "possibleRequests": 2,
+  "generated": true,
+  "registered": true,
+  "executed": true,
+  "submitted": true,
+  "score": null,
+  "stop": "已交付",
+  "runId": "ef608b83-fb66-4591-bd82-b6a798581482",
+  "executionStatus": "passed",
+  "submitNode": "node-verify",
+  "elapsedSeconds": 4.66,
+  "judge": {
+    "Process": true,
+    "Result": false,
+    "sha256": "4e2af6b6d72b50d78b8e171ce401ad2d0cee0a18a128e5f302c301de9c4dc604",
+    "exitCode": 0
+  },
+  "grading": "评分故障",
+  "gradingError": "原评分器记录 Python 异常，判分结果不可用"
+}

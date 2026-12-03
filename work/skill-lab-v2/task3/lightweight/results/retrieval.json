@@ -1,0 +1,278 @@
+{
+  "caseListSha256": "296636ea1a2cb8757775e8ddcf18133a9f6a9badd1af109cd367bc4ee15d0802",
+  "retrieverSha256": "faa5f4d1d7c252e8e9446ef1560c3183f57e5ba169a4308b5ea13563d881bd31",
+  "topK": 2,
+  "index": [
+    {
+      "id": "R1",
+      "condition": "逐单元格导出 JSON Lines",
+      "source": "GitTaskBench/platform/Eparse_02-workflow.json",
+      "inputType": "Excel 工作簿",
+      "outputSuffix": ".jsonl"
+    },
+    {
+      "id": "R2",
+      "condition": "Excel 工作簿导出 JSON",
+      "source": "GitTaskBench/platform/Eparse_03-workflow.json",
+      "inputType": "Excel 工作簿",
+      "outputSuffix": ".json"
+    },
+    {
+      "id": "R3",
+      "condition": "导出 ECG 的 R/P 峰位置",
+      "source": "GitTaskBench/platform/NeuroKit_02-workflow.json",
+      "inputType": "采样信号 CSV",
+      "outputSuffix": ".csv"
+    },
+    {
+      "id": "R4",
+      "condition": "提取网页文章正文",
+      "source": "GitTaskBench/platform/Trafilatura_01-workflow.json",
+      "inputType": "公开 HTML 快照及 URL",
+      "outputSuffix": ".txt"
+    },
+    {
+      "id": "R5",
+      "condition": "提取 PDF 前两页表格",
+      "source": "GitTaskBench/platform/PDFPlumber_02-workflow.json",
+      "inputType": "PDF 文档",
+      "outputSuffix": ".csv"
+    },
+    {
+      "id": "R6",
+      "condition": "将 PDF 拆成独立单页文件",
+      "source": "GitTaskBench/platform/PyPDF2_02-workflow.json",
+      "inputType": "PDF",
+      "outputSuffix": ""
+    },
+    {
+      "id": "R7",
+      "condition": "替换为合成文本",
+      "source": "GitTaskBench/platform/Faker_03-workflow.json",
+      "inputType": "UTF-8 文本",
+      "outputSuffix": ".txt"
+    },
+    {
+      "id": "R8",
+      "condition": "提取 EDA 的 SCR 起点、峰值位置与高度",
+      "source": "GitTaskBench/platform/NeuroKit_01-workflow.json",
+      "inputType": "生理信号 CSV",
+      "outputSuffix": ".csv"
+    },
+    {
+      "id": "R9",
+      "condition": "提取 PDF 中的电子邮件地址",
+      "source": "GitTaskBench/platform/PDFPlumber_03-workflow.json",
+      "inputType": "PDF 文档",
+      "outputSuffix": ".txt"
+    },
+    {
+      "id": "R10",
+      "condition": "导出 PDF 文档元数据",
+      "source": "SkillGenBench/platform/PyPDF2_gtb03-workflow.json",
+      "inputType": "PDF 文档",
+      "outputSuffix": ".json"
+    }
+  ],
+  "decisions": {
+    "Eparse_01": {
+      "inputType": "Excel 工作簿",
+      "outputSuffix": ".txt",
+      "candidates": [
+        {
+          "id": "R2",
+          "matchedTerms": [
+            "excel",
+            "工作"
+          ],
+          "matchingOutputFormat": false,
+          "score": 2
+        },
+        {
+          "id": "R1",
+          "matchedTerms": [],
+          "matchingOutputFormat": false,
+          "score": 0
+        }
+      ],
+      "selected": [
+        "R2",
+        "R1"
+      ],
+      "fallback": null,
+      "groupOrder": [
+        "free",
+        "guided",
+        "retrieved"
+      ]
+    },
+    "Faker_02": {
+      "inputType": "题目指定的行数与列映射，无文件输入",
+      "outputSuffix": ".csv",
+      "candidates": [],
+      "selected": [],
+      "fallback": "场景输入端口没有兼容的历史规则",
+      "groupOrder": [
+        "guided",
+        "retrieved",
+        "free"
+      ]
+    },
+    "PDFPlumber_01": {
+      "inputType": "PDF 文档",
+      "outputSuffix": ".txt",
+      "candidates": [
+        {
+          "id": "R9",
+          "matchedTerms": [
+            "pdf",
+            "提取"
+          ],
+          "matchingOutputFormat": true,
+          "score": 4
+        },
+        {
+          "id": "R5",
+          "matchedTerms": [
+            "pdf",
+            "提取"
+          ],
+          "matchingOutputFormat": false,
+          "score": 2
+        },
+        {
+          "id": "R10",
+          "matchedTerms": [
+            "pdf"
+          ],
+          "matchingOutputFormat": false,
+          "score": 1
+        }
+      ],
+      "selected": [
+        "R9",
+        "R5"
+      ],
+      "fallback": null,
+      "groupOrder": [
+        "retrieved",
+        "free",
+        "guided"
+      ]
+    },
+    "NeuroKit_03": {
+      "inputType": "采样信号 CSV",
+      "outputSuffix": ".csv",
+      "candidates": [
+        {
+          "id": "R3",
+          "matchedTerms": [
+            "p",
+            "r"
+          ],
+          "matchingOutputFormat": true,
+          "score": 4
+        }
+      ],
+      "selected": [
+        "R3"
+      ],
+      "fallback": null,
+      "groupOrder": [
+        "free",
+        "guided",
+        "retrieved"
+      ]
+    },
+    "PyPDF2_03": {
+      "inputType": "PDF 文档",
+      "outputSuffix": ".json",
+      "candidates": [
+        {
+          "id": "R10",
+          "matchedTerms": [
+            "pdf"
+          ],
+          "matchingOutputFormat": true,
+          "score": 3
+        },
+        {
+          "id": "R5",
+          "matchedTerms": [
+            "pdf",
+            "提取"
+          ],
+          "matchingOutputFormat": false,
+          "score": 2
+        },
+        {
+          "id": "R9",
+          "matchedTerms": [
+            "pdf",
+            "提取"
+          ],
+          "matchingOutputFormat": false,
+          "score": 2
+        }
+      ],
+      "selected": [
+        "R10",
+        "R5"
+      ],
+      "fallback": null,
+      "groupOrder": [
+        "guided",
+        "retrieved",
+        "free"
+      ]
+    },
+    "Trafilatura_02": {
+      "inputType": "公开 HTML 快照及 URL",
+      "outputSuffix": ".md",
+      "candidates": [
+        {
+          "id": "R4",
+          "matchedTerms": [
+            "提取",
+            "网页"
+          ],
+          "matchingOutputFormat": false,
+          "score": 2
+        }
+      ],
+      "selected": [
+        "R4"
+      ],
+      "fallback": null,
+      "groupOrder": [
+        "retrieved",
+        "free",
+        "guided"
+      ]
+    },
+    "Trafilatura_03": {
+      "inputType": "公开 HTML 快照及 URL",
+      "outputSuffix": ".txt",
+      "candidates": [
+        {
+          "id": "R4",
+          "matchedTerms": [
+            "提取",
+            "网页"
+          ],
+          "matchingOutputFormat": true,
+          "score": 4
+        }
+      ],
+      "selected": [
+        "R4"
+      ],
+      "fallback": null,
+      "groupOrder": [
+        "free",
+        "guided",
+        "retrieved"
+      ]
+    }
+  }
+}

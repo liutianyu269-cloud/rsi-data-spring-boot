@@ -1,0 +1,97 @@
+{
+  "id": "bcce1552-1039-4625-b802-81ac69f516f2",
+  "flowId": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/NeuroKit_03",
+  "status": "failed",
+  "directory": "work/skill-lab-v2/platform/runs/bcce1552-1039-4625-b802-81ac69f516f2",
+  "workflow": {
+    "dataset": "gittaskbench",
+    "caseId": "NeuroKit_03",
+    "nodes": [
+      {
+        "id": "node-identify",
+        "skillId": "identify-signal",
+        "input": {
+          "from": "case",
+          "nodeId": null,
+          "port": "fixtures"
+        }
+      },
+      {
+        "id": "node-process",
+        "skillId": "gtb-neurokit-respiration",
+        "input": {
+          "from": "node",
+          "nodeId": "node-identify",
+          "port": "artifact"
+        }
+      },
+      {
+        "id": "node-check",
+        "skillId": "check-signal-csv",
+        "input": {
+          "from": "node",
+          "nodeId": "node-process",
+          "port": "artifact"
+        }
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node-identify",
+      "skillId": "identify-signal",
+      "status": "passed",
+      "elapsedMs": 298,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/identify-signal",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/gittaskbench/inputs/NeuroKit_03",
+      "outputType": "采样信号 CSV",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/bcce1552-1039-4625-b802-81ac69f516f2/node-identify/output",
+      "artifacts": [
+        {
+          "path": "input-inspection.json",
+          "bytes": 116,
+          "sha256": "a638310ae5bf3f8e04a879a309eb0a89a0df2cc64b996a0d73b1d5159a2bee28"
+        },
+        {
+          "path": "NeuroKit_03_input.csv",
+          "bytes": 524288,
+          "sha256": "2aeee2d9a49daa4c971fddfa5f685e71d39a3a9d7ac5bc240e735ab81ad8120e"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-process",
+      "skillId": "gtb-neurokit-respiration",
+      "status": "passed",
+      "elapsedMs": 2368,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-neurokit-respiration",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/bcce1552-1039-4625-b802-81ac69f516f2/node-identify/output",
+      "outputType": "CSV 指标表",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/bcce1552-1039-4625-b802-81ac69f516f2/node-process/output",
+      "artifacts": [
+        {
+          "path": "eog_metrics.csv",
+          "bytes": 213,
+          "sha256": "86b360ef2669432055c5db3e4ff65aa9a8faaa5c5399a73ea5a1beae6b6df560"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-check",
+      "skillId": "check-signal-csv",
+      "status": "failed",
+      "elapsedMs": 214,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/check-signal-csv",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/bcce1552-1039-4625-b802-81ac69f516f2/node-process/output",
+      "outputType": "CSV 指标表",
+      "outputDirectory": null,
+      "artifacts": [],
+      "error": "Skill 进程退出，状态 2\nw\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\rN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\r\u0000\n\u0000usage: validate_artifact.py [-h] [--source SOURCE]\n                            {Eparse_gtb01,Eparse_gtb02,MoviePy_gen01,NeuroKit_gtb01,NeuroKit_gtb02,NeuroKit_gtb03,Pillow_gen01,PyPDF2_gtb03,PyPDF2_03,ScikitImage_gen05,ScikitImage_gen06,Eparse_01,Eparse_02,NeuroKit_02,Eparse_03,NeuroKit_01,Faker_03,PDFPlumber_01,PDFPlumber_02,PDFPlumber_03,Trafilatura_01,Faker_01,Faker_02,PyPDF2_01,PyPDF2_02}\n                            input_path output_path\nvalidate_artifact.py: error: argument task: invalid choice: 'NeuroKit_03' (choose from 'Eparse_gtb01', 'Eparse_gtb02', 'MoviePy_gen01', 'NeuroKit_gtb01', 'NeuroKit_gtb02', 'NeuroKit_gtb03', 'Pillow_gen01', 'PyPDF2_gtb03', 'PyPDF2_03', 'ScikitImage_gen05', 'ScikitImage_gen06', 'Eparse_01', 'Eparse_02', 'NeuroKit_02', 'Eparse_03', 'NeuroKit_01', 'Faker_03', 'PDFPlumber_01', 'PDFPlumber_02', 'PDFPlumber_03', 'Trafilatura_01', 'Faker_01', 'Faker_02', 'PyPDF2_01', 'PyPDF2_02')"
+    }
+  ]
+}

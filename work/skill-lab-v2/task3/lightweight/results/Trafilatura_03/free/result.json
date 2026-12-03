@@ -1,0 +1,24 @@
+{
+  "caseId": "Trafilatura_03",
+  "dataset": "gittaskbench",
+  "group": "free",
+  "requests": 1,
+  "possibleRequests": 1,
+  "generated": true,
+  "registered": true,
+  "executed": true,
+  "submitted": true,
+  "score": 1,
+  "stop": "已交付",
+  "runId": "20ca2d9a-d50f-4167-bf5b-baf4b899bef6",
+  "executionStatus": "passed",
+  "submitNode": "node-verify",
+  "elapsedSeconds": 2.0,
+  "judge": {
+    "Process": true,
+    "Result": true,
+    "sha256": "07f93e2139de791a4ccc69fa8c78891a0599f23f0da8230bf9657b656206eda2",
+    "exitCode": 0
+  },
+  "grading": "有效评分"
+}

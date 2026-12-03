@@ -1,0 +1,32 @@
+{
+  "dataset": "gittaskbench",
+  "caseId": "PDFPlumber_01",
+  "nodes": [
+    {
+      "id": "node-inspect-pdf",
+      "skillId": "gtb-inspect-pdfplumber-01",
+      "input": {
+        "from": "case",
+        "port": "fixtures"
+      }
+    },
+    {
+      "id": "node-extract-text",
+      "skillId": "gtb-pdfplumber-text",
+      "input": {
+        "from": "node",
+        "nodeId": "node-inspect-pdf",
+        "port": "artifact"
+      }
+    },
+    {
+      "id": "node-verify-text",
+      "skillId": "gtb-verify-pdfplumber-01",
+      "input": {
+        "from": "node",
+        "nodeId": "node-extract-text",
+        "port": "artifact"
+      }
+    }
+  ]
+}

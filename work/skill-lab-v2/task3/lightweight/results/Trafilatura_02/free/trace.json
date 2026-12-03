@@ -1,0 +1,92 @@
+{
+  "id": "37d71b2f-743e-4389-bc4c-27b3ee4c0be9",
+  "flowId": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/Trafilatura_02",
+  "status": "failed",
+  "directory": "work/skill-lab-v2/platform/runs/37d71b2f-743e-4389-bc4c-27b3ee4c0be9",
+  "workflow": {
+    "dataset": "gittaskbench",
+    "caseId": "Trafilatura_02",
+    "nodes": [
+      {
+        "id": "node-inspect",
+        "skillId": "gtb-inspect-trafilatura-01",
+        "input": {
+          "from": "case",
+          "nodeId": null,
+          "port": "fixtures"
+        }
+      },
+      {
+        "id": "node-article",
+        "skillId": "gtb-web-article",
+        "input": {
+          "from": "node",
+          "nodeId": "node-inspect",
+          "port": "artifact"
+        }
+      },
+      {
+        "id": "node-verify",
+        "skillId": "gtb-verify-trafilatura-01",
+        "input": {
+          "from": "node",
+          "nodeId": "node-article",
+          "port": "artifact"
+        }
+      },
+      {
+        "id": "node-check",
+        "skillId": "verify-expected-artifact",
+        "input": {
+          "from": "node",
+          "nodeId": "node-verify",
+          "port": "artifact"
+        }
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node-inspect",
+      "skillId": "gtb-inspect-trafilatura-01",
+      "status": "passed",
+      "elapsedMs": 464,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-inspect-trafilatura-01",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/gittaskbench/inputs/Trafilatura_02",
+      "outputType": "公开 HTML 快照及 URL",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/37d71b2f-743e-4389-bc4c-27b3ee4c0be9/node-inspect/output",
+      "artifacts": [
+        {
+          "path": "article.html",
+          "bytes": 55257,
+          "sha256": "b1a9b4a37fb70441635007d79004d345da69ee20b3b4d938ef24af420fa5f3d5"
+        },
+        {
+          "path": "input-inspection.json",
+          "bytes": 25,
+          "sha256": "01d6b80ae043db0fa02cc39a84396f134537ad5984c6eda420cb656ca52870da"
+        },
+        {
+          "path": "Trafilatura_02_input.txt",
+          "bytes": 52,
+          "sha256": "92f0ee8bd085789ace20cd1aa3a873a39006f9044ecf0fd87172c95b3fbebc28"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-article",
+      "skillId": "gtb-web-article",
+      "status": "failed",
+      "elapsedMs": 638,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-web-article",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/37d71b2f-743e-4389-bc4c-27b3ee4c0be9/node-inspect/output",
+      "outputType": "UTF-8 文本",
+      "outputDirectory": null,
+      "artifacts": [],
+      "error": "Skill 进程退出，状态 2\nw\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\rN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\r\u0000\n\u0000/home/jrrm/.local/share/rsiskill-skillgenbench/lib/python3.12/site-packages/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies\n  warnings.warn(\nusage: article.py [-h] {Trafilatura_01} input_root output_root\narticle.py: error: argument task: invalid choice: 'Trafilatura_02' (choose from 'Trafilatura_01')"
+    }
+  ]
+}

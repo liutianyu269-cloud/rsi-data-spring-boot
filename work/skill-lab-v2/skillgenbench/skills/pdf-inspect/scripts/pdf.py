@@ -50,6 +50,7 @@ def write_page_range(reader, destination):
 
 TASKS = {
     "PyPDF2_gtb03": ("pdf_metadata.json", write_metadata),
+    "PyPDF2_03": ("pdf_metadata.json", write_metadata),
     "PyPDF2_gen01": ("range.pdf", write_page_range),
 }
 
@@ -62,7 +63,7 @@ def main():
     parser.add_argument("--metadata-fields", nargs="+", metavar="FIELD",
                         help="PDF document-info keys, case-sensitive and without the leading slash")
     arguments = parser.parse_args()
-    if arguments.metadata_fields and arguments.case_id != "PyPDF2_gtb03":
+    if arguments.metadata_fields and TASKS[arguments.case_id][1] is not write_metadata:
         parser.error("--metadata-fields is only valid for metadata export")
 
     input_path = arguments.input_dir / f"{arguments.case_id}_input.pdf"

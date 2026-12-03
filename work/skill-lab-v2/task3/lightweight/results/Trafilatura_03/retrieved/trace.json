@@ -1,0 +1,108 @@
+{
+  "id": "787db12b-ede8-460a-902c-9d720938e0e5",
+  "flowId": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/Trafilatura_03",
+  "status": "passed",
+  "directory": "work/skill-lab-v2/platform/runs/787db12b-ede8-460a-902c-9d720938e0e5",
+  "workflow": {
+    "dataset": "gittaskbench",
+    "caseId": "Trafilatura_03",
+    "nodes": [
+      {
+        "id": "node-inspect",
+        "skillId": "gtb-inspect-trafilatura-01",
+        "input": {
+          "from": "case",
+          "nodeId": null,
+          "port": "fixtures"
+        }
+      },
+      {
+        "id": "node-metadata",
+        "skillId": "gtb-web-metadata",
+        "input": {
+          "from": "node",
+          "nodeId": "node-inspect",
+          "port": "artifact"
+        }
+      },
+      {
+        "id": "node-verify",
+        "skillId": "verify-expected-artifact",
+        "input": {
+          "from": "node",
+          "nodeId": "node-metadata",
+          "port": "artifact"
+        }
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node-inspect",
+      "skillId": "gtb-inspect-trafilatura-01",
+      "status": "passed",
+      "elapsedMs": 554,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-inspect-trafilatura-01",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/gittaskbench/inputs/Trafilatura_03",
+      "outputType": "公开 HTML 快照及 URL",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/787db12b-ede8-460a-902c-9d720938e0e5/node-inspect/output",
+      "artifacts": [
+        {
+          "path": "article.html",
+          "bytes": 154865,
+          "sha256": "5d513906cbe66e712351d9c9dabca0775ece09fb9c15a27feefc14e80a1c5756"
+        },
+        {
+          "path": "input-inspection.json",
+          "bytes": 26,
+          "sha256": "2632311f2ac336be809eaada24bed2661c794e080988daf0a4b11369785aaac3"
+        },
+        {
+          "path": "Trafilatura_03_input.txt",
+          "bytes": 47,
+          "sha256": "e0cc95ff881a8125ab4b3d73e6dff078a4c1190ebe0844b7d9c733d38318e4d0"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-metadata",
+      "skillId": "gtb-web-metadata",
+      "status": "passed",
+      "elapsedMs": 756,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-web-metadata",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/787db12b-ede8-460a-902c-9d720938e0e5/node-inspect/output",
+      "outputType": "UTF-8 文本",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/787db12b-ede8-460a-902c-9d720938e0e5/node-metadata/output",
+      "artifacts": [
+        {
+          "path": "metadata.txt",
+          "bytes": 135,
+          "sha256": "6ae25fdd9ee14e437e8506433b546bffc1f1a52c246814a1f193aa8832920fbb"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-verify",
+      "skillId": "verify-expected-artifact",
+      "status": "passed",
+      "elapsedMs": 4,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/verify-expected-artifact",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/787db12b-ede8-460a-902c-9d720938e0e5/node-metadata/output",
+      "outputType": "UTF-8 文本",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/787db12b-ede8-460a-902c-9d720938e0e5/node-metadata/output",
+      "artifacts": [
+        {
+          "path": "metadata.txt",
+          "bytes": 135,
+          "sha256": "6ae25fdd9ee14e437e8506433b546bffc1f1a52c246814a1f193aa8832920fbb"
+        }
+      ],
+      "error": null
+    }
+  ]
+}

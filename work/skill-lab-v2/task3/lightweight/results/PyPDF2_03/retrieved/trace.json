@@ -1,0 +1,141 @@
+{
+  "id": "78e32d05-34cf-4215-9564-b1c5ea3440ca",
+  "flowId": "@com.horsecoder.skilllab.liutianyu/workflow/gittaskbench/PyPDF2_03",
+  "status": "passed",
+  "directory": "work/skill-lab-v2/platform/runs/78e32d05-34cf-4215-9564-b1c5ea3440ca",
+  "workflow": {
+    "dataset": "gittaskbench",
+    "caseId": "PyPDF2_03",
+    "nodes": [
+      {
+        "id": "node-parse-pdf",
+        "skillId": "parse-pdf",
+        "input": {
+          "from": "case",
+          "nodeId": null,
+          "port": "fixtures"
+        }
+      },
+      {
+        "id": "node-pdf-metadata",
+        "skillId": "gtb-pdf-metadata",
+        "input": {
+          "from": "node",
+          "nodeId": "node-parse-pdf",
+          "port": "artifact"
+        }
+      },
+      {
+        "id": "node-check-metadata",
+        "skillId": "check-metadata-json",
+        "input": {
+          "from": "node",
+          "nodeId": "node-pdf-metadata",
+          "port": "artifact"
+        }
+      },
+      {
+        "id": "node-verify-artifact",
+        "skillId": "verify-expected-artifact",
+        "input": {
+          "from": "node",
+          "nodeId": "node-check-metadata",
+          "port": "artifact"
+        }
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node-parse-pdf",
+      "skillId": "parse-pdf",
+      "status": "passed",
+      "elapsedMs": 335,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/parse-pdf",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/gittaskbench/inputs/PyPDF2_03",
+      "outputType": "PDF 文档",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/78e32d05-34cf-4215-9564-b1c5ea3440ca/node-parse-pdf/output",
+      "artifacts": [
+        {
+          "path": "input-inspection.json",
+          "bytes": 111,
+          "sha256": "7122cc98693077d250ef7099acf249e89ca0174dfe50a76131f49b86303a15b1"
+        },
+        {
+          "path": "PyPDF2_03_input.pdf",
+          "bytes": 135714,
+          "sha256": "ac57aaba2a4dd311522a7b8452d7f5ebfae4181bbe34ad5390224249e556ae96"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-pdf-metadata",
+      "skillId": "gtb-pdf-metadata",
+      "status": "passed",
+      "elapsedMs": 387,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/gtb-pdf-metadata",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/78e32d05-34cf-4215-9564-b1c5ea3440ca/node-parse-pdf/output",
+      "outputType": "JSON",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/78e32d05-34cf-4215-9564-b1c5ea3440ca/node-pdf-metadata/output",
+      "artifacts": [
+        {
+          "path": "pdf_metadata.json",
+          "bytes": 208,
+          "sha256": "27412a23f417f11196d1e21c180243ea83ca94241730a83af3e11e586311266c"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-check-metadata",
+      "skillId": "check-metadata-json",
+      "status": "passed",
+      "elapsedMs": 231,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/check-metadata-json",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/78e32d05-34cf-4215-9564-b1c5ea3440ca/node-pdf-metadata/output",
+      "outputType": "JSON",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/78e32d05-34cf-4215-9564-b1c5ea3440ca/node-check-metadata/output",
+      "artifacts": [
+        {
+          "path": "artifact-validation.json",
+          "bytes": 68,
+          "sha256": "5b0f1e0f6f1410bfb9a1a98c4c2fb84e6728d3db1cb085c04808b57bf01f1f27"
+        },
+        {
+          "path": "pdf_metadata.json",
+          "bytes": 208,
+          "sha256": "27412a23f417f11196d1e21c180243ea83ca94241730a83af3e11e586311266c"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "node-verify-artifact",
+      "skillId": "verify-expected-artifact",
+      "status": "passed",
+      "elapsedMs": 4,
+      "flowId": "@com.horsecoder.skilllab.liutianyu/v2/verify-expected-artifact",
+      "generation": 1,
+      "inputDirectory": "work/skill-lab-v2/platform/runs/78e32d05-34cf-4215-9564-b1c5ea3440ca/node-check-metadata/output",
+      "outputType": "JSON",
+      "outputDirectory": "work/skill-lab-v2/platform/runs/78e32d05-34cf-4215-9564-b1c5ea3440ca/node-check-metadata/output",
+      "artifacts": [
+        {
+          "path": "artifact-validation.json",
+          "bytes": 68,
+          "sha256": "5b0f1e0f6f1410bfb9a1a98c4c2fb84e6728d3db1cb085c04808b57bf01f1f27"
+        },
+        {
+          "path": "pdf_metadata.json",
+          "bytes": 208,
+          "sha256": "27412a23f417f11196d1e21c180243ea83ca94241730a83af3e11e586311266c"
+        }
+      ],
+      "error": null
+    }
+  ]
+}

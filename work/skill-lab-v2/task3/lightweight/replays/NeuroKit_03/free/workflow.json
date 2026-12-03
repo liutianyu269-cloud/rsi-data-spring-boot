@@ -1,0 +1,41 @@
+{
+  "dataset": "gittaskbench",
+  "caseId": "NeuroKit_03",
+  "nodes": [
+    {
+      "id": "node-identify-signal",
+      "skillId": "identify-signal",
+      "input": {
+        "from": "case",
+        "port": "fixtures"
+      }
+    },
+    {
+      "id": "node-neurokit-respiration",
+      "skillId": "gtb-neurokit-respiration",
+      "input": {
+        "from": "node",
+        "nodeId": "node-identify-signal",
+        "port": "artifact"
+      }
+    },
+    {
+      "id": "node-check-signal-csv",
+      "skillId": "check-signal-csv",
+      "input": {
+        "from": "node",
+        "nodeId": "node-neurokit-respiration",
+        "port": "artifact"
+      }
+    },
+    {
+      "id": "node-verify-expected",
+      "skillId": "verify-expected-artifact",
+      "input": {
+        "from": "node",
+        "nodeId": "node-check-signal-csv",
+        "port": "artifact"
+      }
+    }
+  ]
+}

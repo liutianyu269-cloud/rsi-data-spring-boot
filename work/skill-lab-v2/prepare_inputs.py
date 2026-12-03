@@ -49,7 +49,15 @@ def prepare_case(info, dataset, case_id, article_html, local_benchmarks):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content)
 
-    if case_id == "Trafilatura_01":
+    if case_id in {"Trafilatura_02", "Trafilatura_03"}:
+        case_list = json.loads((ROOT / "task3/lightweight/cases.json").read_text(encoding="utf-8"))
+        expected = next(case["files"]["article.html"] for case in case_list if case["id"] == case_id)
+        source = ROOT / "task3/lightweight/snapshots" / f"{case_id}.html"
+        content = source.read_bytes()
+        if sha256(content).hexdigest() != expected:
+            raise ValueError(f"{case_id}: HTML 快照校验失败")
+        (destination / "article.html").write_bytes(content)
+    elif case_id == "Trafilatura_01":
         snapshot = destination / "article.html"
         source = article_html if article_html is not None else ROOT / "task3/article.html"
         content = source.read_bytes()

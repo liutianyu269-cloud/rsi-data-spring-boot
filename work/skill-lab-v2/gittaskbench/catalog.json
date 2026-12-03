@@ -99,6 +99,69 @@
       "outputType": "UTF-8 TXT",
       "skillId": "pypdf-page-operations",
       "skillArgument": "PyPDF2_01"
+    },
+    {
+      "id": "Faker_02",
+      "title": "生成 5 条合成公司 CSV",
+      "inputRoot": "work/skill-lab-v2/gittaskbench/inputs/Faker_02",
+      "expectedOutput": "companies.csv",
+      "outputType": "UTF-8 CSV",
+      "skillId": "faker-tabular-fixtures",
+      "skillArgument": "Faker_02"
+    },
+    {
+      "id": "Eparse_01",
+      "title": "导出工作簿工作表报告",
+      "inputRoot": "work/skill-lab-v2/gittaskbench/inputs/Eparse_01",
+      "expectedOutput": "eparse_report.txt",
+      "skillId": "gtb-excel-eparse",
+      "skillArgument": "Eparse_01",
+      "outputType": "UTF-8 文本"
+    },
+    {
+      "id": "PDFPlumber_01",
+      "title": "导出 PDF 首页文本",
+      "inputRoot": "work/skill-lab-v2/gittaskbench/inputs/PDFPlumber_01",
+      "expectedOutput": "first_page.txt",
+      "outputType": "UTF-8 文本",
+      "skillId": "gtb-pdfplumber-text",
+      "skillArgument": "PDFPlumber_01"
+    },
+    {
+      "id": "NeuroKit_03",
+      "title": "导出呼吸速率和峰值指标",
+      "inputRoot": "work/skill-lab-v2/gittaskbench/inputs/NeuroKit_03",
+      "expectedOutput": "eog_metrics.csv",
+      "outputType": "CSV 指标表",
+      "skillId": "gtb-neurokit-respiration",
+      "skillArgument": "NeuroKit_03"
+    },
+    {
+      "id": "PyPDF2_03",
+      "title": "导出 PDF 元数据",
+      "inputRoot": "work/skill-lab-v2/gittaskbench/inputs/PyPDF2_03",
+      "expectedOutput": "pdf_metadata.json",
+      "outputType": "JSON",
+      "skillId": "gtb-pdf-metadata",
+      "skillArgument": "PyPDF2_03"
+    },
+    {
+      "id": "Trafilatura_02",
+      "title": "网页快照转 Markdown",
+      "inputRoot": "work/skill-lab-v2/gittaskbench/inputs/Trafilatura_02",
+      "expectedOutput": "article.md",
+      "outputType": "Markdown",
+      "skillId": "gtb-web-markdown",
+      "skillArgument": "Trafilatura_02"
+    },
+    {
+      "id": "Trafilatura_03",
+      "title": "导出网页元数据",
+      "inputRoot": "work/skill-lab-v2/gittaskbench/inputs/Trafilatura_03",
+      "expectedOutput": "metadata.txt",
+      "outputType": "UTF-8 文本",
+      "skillId": "gtb-web-metadata",
+      "skillArgument": "Trafilatura_03"
     }
   ],
   "skills": [
@@ -411,6 +474,76 @@
       "outputType": "UTF-8 TXT",
       "script": "work/skill-lab-v2/skillgenbench/workflow-stages/validate_artifact.py",
       "skillFile": "work/skill-lab-v2/skillgenbench/workflow-stages/validate/SKILL.md"
+    },
+    {
+      "id": "gtb-inspect-pdfplumber-01",
+      "title": "检查输入 · 导出 PDF 首页文本",
+      "description": "检查输入 · 导出 PDF 首页文本",
+      "source": "课程工作流构件",
+      "inputType": "PDF 文档",
+      "outputType": "PDF 文档",
+      "script": "work/skill-lab-v2/skillgenbench/workflow-stages/inspect_input.py",
+      "skillFile": "work/skill-lab-v2/skillgenbench/workflow-stages/inspect/SKILL.md"
+    },
+    {
+      "id": "gtb-verify-pdfplumber-01",
+      "title": "验收输出 · 导出 PDF 首页文本",
+      "description": "验收输出 · 导出 PDF 首页文本",
+      "source": "课程工作流构件",
+      "inputType": "UTF-8 文本",
+      "outputType": "UTF-8 文本",
+      "script": "work/skill-lab-v2/skillgenbench/workflow-stages/validate_artifact.py",
+      "skillFile": "work/skill-lab-v2/skillgenbench/workflow-stages/validate/SKILL.md"
+    },
+    {
+      "id": "gtb-pdfplumber-text",
+      "title": "导出 PDF 首页文本",
+      "description": "导出 PDF 首页文本",
+      "source": "https://github.com/jsvine/pdfplumber",
+      "inputType": "PDF 文档",
+      "outputType": "UTF-8 文本",
+      "script": "work/skill-lab-v2/gittaskbench/skills/pdfplumber-extraction/scripts/extract.py",
+      "skillFile": "work/skill-lab-v2/gittaskbench/skills/pdfplumber-extraction/SKILL.md"
+    },
+    {
+      "id": "gtb-neurokit-respiration",
+      "title": "导出呼吸速率和峰值指标",
+      "description": "从输入 CSV 中读取 RSP 呼吸通道，按 100 Hz 提取速率、峰值时间和数量。",
+      "inputType": "采样信号 CSV",
+      "outputType": "CSV 指标表",
+      "script": "work/skill-lab-v2/skillgenbench/skills/neurokit-signals/scripts/signals.py",
+      "skillFile": "work/skill-lab-v2/skillgenbench/skills/neurokit-signals/SKILL.md",
+      "source": "https://github.com/neuropsychology/NeuroKit"
+    },
+    {
+      "id": "gtb-pdf-metadata",
+      "title": "导出 PDF 元数据",
+      "description": "读取文档的作者、标题和创建时间，将源字段值导出为 JSON。",
+      "inputType": "PDF 文档",
+      "outputType": "JSON",
+      "script": "work/skill-lab-v2/skillgenbench/skills/pdf-inspect/scripts/pdf.py",
+      "skillFile": "work/skill-lab-v2/skillgenbench/skills/pdf-inspect/SKILL.md",
+      "source": "https://github.com/py-pdf/pypdf"
+    },
+    {
+      "id": "gtb-web-markdown",
+      "title": "网页快照转 Markdown",
+      "description": "读取固定 HTML 快照并提取网页正文、标题和链接，导出 Markdown。",
+      "inputType": "公开 HTML 快照及 URL",
+      "outputType": "Markdown",
+      "script": "work/skill-lab-v2/gittaskbench/skills/extract-web-article/scripts/markdown.py",
+      "skillFile": "work/skill-lab-v2/gittaskbench/skills/extract-web-article/SKILL.md",
+      "source": "https://github.com/adbar/trafilatura"
+    },
+    {
+      "id": "gtb-web-metadata",
+      "title": "导出网页元数据",
+      "description": "从固定 HTML 快照读取标题、作者、日期和 URL，导出逐行键值文本。",
+      "inputType": "公开 HTML 快照及 URL",
+      "outputType": "UTF-8 文本",
+      "script": "work/skill-lab-v2/gittaskbench/skills/extract-web-article/scripts/metadata.py",
+      "skillFile": "work/skill-lab-v2/gittaskbench/skills/extract-web-article/SKILL.md",
+      "source": "https://github.com/adbar/trafilatura"
     }
   ]
 }

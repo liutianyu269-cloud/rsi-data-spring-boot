@@ -42,7 +42,8 @@ def inspect(task, source):
             return {"pages": len(reader.pages), "metadataFields": sorted(reader.metadata or {})}
     if family == "NeuroKit":
         required = {"NeuroKit_gtb01": "EDA", "NeuroKit_gtb02": "ECG",
-                    "NeuroKit_01": "EDA", "NeuroKit_02": "ECG", "NeuroKit_gtb03": "RSP"}[task]
+                    "NeuroKit_01": "EDA", "NeuroKit_02": "ECG",
+                    "NeuroKit_03": "RSP", "NeuroKit_gtb03": "RSP"}[task]
         input_name = {
             "NeuroKit_01": "NeuroKit_inout_01.csv",
             "NeuroKit_02": "NeuroKit_02_input_01.csv",
